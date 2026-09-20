@@ -1,0 +1,2302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="문화와 체육으로 지역의 가치를 높이고, 사람과 지역을 연결하는 전문 시설운영 협동조합 — 한국문화협동조합">
+<!--PV-HEAD-START-->
+<title>한국문화협동조합</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#9C3D49; --accent-d:#762D38; --accent-l:#F8EEF0; --accent-t:#EBCFD4; --hero-a:#742B36; --hero-b:#B0505D;
+  --paper:#F7F8F8; --white:#FFFFFF; --line:#E3E6E8; --ink:#1F262C; --mut:#66707A;
+  --gold:#C9A24B; --gold-d:#8A6A22; --focus:#1668B4; --r:16px; --r-sm:12px; --headH:72px;
+  --f-body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+
+/* ============================================================
+   공통 디자인 시스템 v2 — 세 기관 사이트 공용
+   기관별 색은 각 사이트의 테마 토큰(:root)에서만 정한다.
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:16px; line-height:1.75;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+img,svg{max-width:100%}
+h1,h2,h3{line-height:1.35; text-wrap:balance; margin:0 0 .5em; font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--accent-d); text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px; border-radius:4px}
+[tabindex="-1"]{outline:none}
+.wrap{max-width:1200px; margin-inline:auto; padding-inline:24px}
+.wrap.narrow{max-width:800px}
+.ic{width:1em; height:1em; vertical-align:-.15em}
+.nw{white-space:nowrap}
+.skip{position:absolute; left:-999px; top:0; z-index:200; background:var(--accent-d); color:#fff; padding:10px 16px; border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ---------- 상단 안내줄 ---------- */
+.topbar{background:#F3F4F6; border-bottom:1px solid var(--line); font-size:12.5px; color:var(--mut)}
+.topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; height:34px}
+.topbar a{color:var(--mut)}
+.topbar a:hover{color:var(--accent-d)}
+.topbar ul{list-style:none; margin:0; padding:0; display:flex; gap:18px}
+.topbar .ic{color:var(--accent)}
+@media (max-width:1199.98px){ .topbar{display:none} }
+
+/* ---------- 헤더 ---------- */
+.site-head{position:sticky; top:0; z-index:100; background:var(--white); border-bottom:1px solid var(--line); box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.head-bar{max-width:1200px; margin-inline:auto; padding-inline:24px; height:var(--headH); display:flex; align-items:center; gap:18px}
+.logo{display:flex; align-items:center; gap:11px; color:var(--ink); flex:0 1 auto; min-width:0}
+.logo:hover{text-decoration:none}
+.logo-mark{width:40px; height:40px; flex:none}
+.logo-txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+.logo-txt strong{font-size:18px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.logo-txt small{font-size:11.5px; color:var(--mut); font-weight:500; letter-spacing:.02em; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px}
+.ver-badge{display:none}
+.nav-toggle{margin-left:auto; flex:none; width:44px; height:44px; border:1px solid var(--line); border-radius:10px; background:var(--white); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; color:var(--ink)}
+.nav-toggle svg{width:22px; height:22px}
+.nav-toggle .ico-close{display:none}
+body.nav-open .nav-toggle .ico-menu{display:none}
+body.nav-open .nav-toggle .ico-close{display:block}
+
+/* ---------- 내비게이션 (모바일: 전체 화면 패널) ---------- */
+.gnb{position:fixed; inset:var(--headH) 0 0 0; z-index:90; background:var(--white); overflow-y:auto; overscroll-behavior:contain; padding:8px 24px 40px; display:none}
+body.nav-open .gnb{display:block}
+@media (max-width:1199.98px){ body.nav-open{overflow:hidden} html:has(body.nav-open){overflow:hidden} }
+.gnb ul{list-style:none; margin:0; padding:0}
+.gnb > ul > li{border-bottom:1px solid var(--line)}
+.gnb-row{display:flex; align-items:center}
+.gnb-link{flex:1; display:block; padding:15px 4px; font-size:16.5px; font-weight:700; color:var(--ink)}
+.gnb-link:hover{text-decoration:none; color:var(--accent)}
+.gnb-link[aria-current="true"]{color:var(--accent)}
+.drop-toggle{flex:none; width:44px; height:44px; border:0; background:transparent; cursor:pointer; color:var(--mut); display:inline-flex; align-items:center; justify-content:center}
+.drop-toggle svg{width:18px; height:18px; transition:transform .18s}
+li.open > .gnb-row .drop-toggle svg{transform:rotate(180deg)}
+.drop{display:none; padding:0 4px 12px}
+li.open > .drop{display:block}
+.drop a{display:block; padding:11px 12px; border-radius:8px; color:var(--mut); font-size:15px; font-weight:500}
+.drop a:hover{background:var(--accent-l); color:var(--accent-d); text-decoration:none}
+.gnb-cta{margin-top:18px; display:flex; flex-direction:column; gap:10px}
+.btn.head-cta{display:none}
+
+/* 데스크톱 내비게이션 */
+@media (min-width:1200px){
+  .nav-toggle{display:none}
+  .btn.head-cta{display:inline-flex; margin-left:10px}
+  .gnb{position:static; display:block !important; background:transparent; overflow:visible; padding:0; margin-left:auto}
+  .gnb > ul{display:flex; gap:4px; height:var(--headH)}
+  .gnb > ul > li{border-bottom:0; position:relative; display:flex; align-items:center}
+  .gnb-row{height:100%}
+  .gnb-link{display:flex; align-items:center; height:100%; padding:0 10px; font-size:15px; border-radius:0; white-space:nowrap; position:relative}
+  .gnb-link::after{content:""; position:absolute; left:10px; right:10px; bottom:0; height:3px; background:var(--accent); transform:scaleX(0); transition:transform .18s}
+  .btn.head-cta{white-space:nowrap}
+  .logo{flex:none}
+  .gnb-link:hover::after, .gnb-link[aria-current="true"]::after{transform:scaleX(1)}
+  .gnb-link[aria-current="true"]{color:var(--accent-d)}
+  .drop-toggle{display:none}
+  .drop{display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); min-width:220px; background:var(--white); border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:0 0 12px 12px; box-shadow:0 18px 40px rgba(20,30,40,.12); padding:8px}
+  .gnb > ul > li.has-drop::after{content:""; position:absolute; left:0; right:0; top:100%; height:10px}
+  .gnb li:hover > .drop, .gnb li:focus-within > .drop, .gnb li.open > .drop{display:block}
+  .drop a{padding:9px 12px; font-size:14.5px}
+  .gnb-cta{display:none}
+}
+@media (min-width:1200px) and (max-width:1399.98px){
+  .logo-txt small{display:none}
+  .gnb-link{padding:0 7px; font-size:14.5px}
+  .gnb-link::after{left:7px; right:7px}
+}
+/* 메뉴가 9개인 사이트: 데스크톱에서 슬로건을 숨기고 간격을 줄여 한 줄에 맞춤 */
+@media (min-width:1200px){
+  .site-head.dense .head-cta{margin-left:6px}
+  .site-head.dense .logo-txt small{display:none}
+  .site-head.dense .gnb-link{padding:0 7px; font-size:14.5px}
+  .site-head.dense .gnb-link::after{left:7px; right:7px}
+}
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:10px; font-family:var(--f-body); font-size:15px; font-weight:700; border:1.5px solid var(--accent); color:var(--accent-d); background:var(--white); cursor:pointer; text-align:center; transition:background .15s, color .15s, transform .15s}
+.btn:hover{text-decoration:none; background:var(--accent-l)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{background:var(--accent-d); border-color:var(--accent-d)}
+.btn.warm{background:var(--gold); border-color:var(--gold); color:#2A2210}
+.btn.warm:hover{background:var(--gold-d); border-color:var(--gold-d); color:#fff}
+.btn.ghost{background:transparent; border-color:rgba(255,255,255,.6); color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn.white{background:var(--white); border-color:var(--white); color:var(--accent-d)}
+.btn.white:hover{background:#F3F4F6}
+.btn.lg{padding:14px 28px; font-size:16.5px; border-radius:12px}
+.btn .ic{width:16px; height:16px}
+.btns{display:flex; flex-wrap:wrap; gap:12px}
+.steps + .btns, .grid + .btns, .table-wrap + .btns, .chip-row + .btns, .check-list + .btns{margin-top:28px}
+.steps + p, .grid + p, .table-wrap + p, .bank + p, .btns + p{margin-top:20px}
+.grid + h3, .steps + h3, .table-wrap + h3, .info-list + h3, .chip-row + h3, .wrap > p + h3{margin-top:36px}
+
+/* ---------- 페이지 공통 ---------- */
+.page-hero{background:linear-gradient(115deg, var(--hero-a) 0%, var(--hero-b) 100%); color:#fff; padding:56px 0 48px; position:relative; overflow:hidden}
+.page-hero::after{content:""; position:absolute; right:-120px; top:-140px; width:420px; height:420px; border-radius:50%; background:rgba(255,255,255,.07)}
+.page-hero .wrap{position:relative}
+.page-hero .crumb{font-size:13px; font-weight:500; color:rgba(255,255,255,.75); margin:0 0 10px; letter-spacing:.03em}
+.page-hero h1{font-size:clamp(28px,4.5vw,40px); font-weight:800; margin:0 0 10px; letter-spacing:-.02em}
+.page-hero .lead{font-size:clamp(15px,2.2vw,17.5px); color:rgba(255,255,255,.88); max-width:680px; margin:0}
+.subnav{position:sticky; top:var(--headH); z-index:60; background:var(--white); border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex; gap:4px; overflow-x:auto; padding-block:0; scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{flex:none; display:inline-flex; align-items:center; min-height:52px; padding:0 14px; font-size:14.5px; font-weight:700; color:var(--mut); white-space:nowrap; border-bottom:3px solid transparent}
+.subnav a:hover{text-decoration:none; color:var(--accent-d); border-bottom-color:var(--accent)}
+.section{padding:72px 0; background:var(--white)}
+.section.alt{background:var(--paper)}
+.section[id], .card[id]{scroll-margin-top:calc(var(--headH) + 64px)}
+.sec-kicker{font-size:13px; font-weight:700; color:var(--accent); letter-spacing:.06em; margin:0 0 10px}
+.sec-title{font-size:clamp(24px,3.4vw,32px); font-weight:800; margin:0 0 12px; letter-spacing:-.02em}
+.sec-sub{color:var(--mut); margin:0 0 28px; max-width:700px; font-size:16.5px}
+.section > .wrap > p:not(.sec-kicker):not(.sec-sub):not(.mission){max-width:780px}
+
+/* ---------- 그리드·카드 ---------- */
+.grid{display:grid; gap:20px; margin-top:28px}
+.card{background:var(--white); border:1px solid var(--line); border-radius:16px; padding:26px 24px; transition:transform .18s, box-shadow .18s, border-color .18s}
+.card:hover{transform:translateY(-2px); box-shadow:0 14px 34px rgba(20,30,40,.08); border-color:var(--accent-t)}
+.card.tint{background:var(--accent-l); border-color:var(--accent-t)}
+.section.alt .card.tint{background:var(--white)}
+.card h3{font-size:18px; font-weight:800; margin:0 0 8px}
+.card p{font-size:14.5px; color:var(--mut); margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+.card .btns{margin-top:14px}
+.card-ic{width:48px; height:48px; border-radius:12px; background:var(--accent-l); color:var(--accent); display:flex; align-items:center; justify-content:center; margin-bottom:16px}
+.card-ic .ic{width:24px; height:24px}
+.card-note{font-size:13px; color:var(--mut)}
+a.card{color:var(--ink); display:block}
+a.card:hover{text-decoration:none}
+@media (min-width:600px){ .grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:920px){ .grid.cols-3{grid-template-columns:repeat(3,1fr)} .grid.cols-4{grid-template-columns:repeat(4,1fr)} }
+
+/* ---------- 2단 미디어 ---------- */
+.feature{display:grid; gap:30px; margin-top:28px; align-items:center}
+@media (min-width:880px){ .feature{grid-template-columns:5fr 6fr} .feature.rev .feature-ill{order:2} }
+.feature-ill .ph, .ph{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:220px; border-radius:16px; color:var(--mut); font-size:14px; font-weight:500; background:repeating-linear-gradient(-45deg, var(--paper), var(--paper) 14px, #EDEFF1 14px, #EDEFF1 28px); border:1px dashed #C9CED3}
+.ph .ic{width:30px; height:30px; color:#9AA3AB}
+.feature-ill > svg{display:block; width:100%; height:auto; border-radius:16px; background:linear-gradient(180deg, #E7EEF5, #F2F5F0); box-shadow:0 12px 30px rgba(20,30,40,.08)}
+.feature-body h3{font-size:clamp(20px,2.6vw,25px); font-weight:800}
+.feature-body p{color:var(--mut)}
+
+/* ---------- 타임라인 ---------- */
+.timeline{list-style:none; margin:28px 0 0; padding:0; position:relative}
+.timeline::before{content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:var(--accent-t)}
+.timeline li{position:relative; padding:0 0 26px 36px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:""; position:absolute; left:0; top:7px; width:16px; height:16px; border-radius:50%; background:var(--white); border:4px solid var(--accent)}
+.tl-date{font-size:13.5px; font-weight:800; color:var(--accent); letter-spacing:.04em}
+.tl-body h3{font-size:16.5px; margin:2px 0 4px}
+.tl-body p{color:var(--mut); font-size:14.5px; margin:0}
+
+/* ---------- 게시판 리스트 ---------- */
+.notice-list{list-style:none; margin:24px 0 0; padding:0; border-top:2px solid var(--ink)}
+.notice-list a{display:flex; align-items:center; gap:12px; padding:15px 6px; border-bottom:1px solid var(--line); color:var(--ink)}
+.notice-list a:hover{text-decoration:none; background:var(--paper)}
+.nt-title{flex:1; font-weight:500; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.nt-date{flex:none; font-size:13px; color:var(--mut); font-variant-numeric:tabular-nums}
+
+/* ---------- 배지·칩 ---------- */
+.badge{flex:none; display:inline-block; font-size:12px; font-weight:700; color:var(--accent-d); background:var(--accent-l); border-radius:6px; padding:2px 8px; vertical-align:middle}
+.badge.warm{background:#F6EED9; color:var(--gold-d)}
+.badge.soon{background:#EBEDEF; color:#5F6870}
+.chip-row{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0}
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--accent-d); background:var(--white); border:1px solid var(--accent-t); border-radius:99px; padding:6px 13px}
+.chip .ic{width:16px; height:16px}
+
+/* ---------- 절차 ---------- */
+.steps{list-style:none; counter-reset:step; margin:28px 0 0; padding:0; display:grid; gap:16px}
+.steps li{counter-increment:step; position:relative; background:var(--white); border:1px solid var(--line); border-radius:16px; padding:22px 20px 20px 68px}
+.steps li::before{content:counter(step); position:absolute; left:20px; top:22px; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center}
+.steps h3{font-size:16px; margin:0 0 4px}
+.steps p{font-size:14px; color:var(--mut); margin:0}
+@media (min-width:920px){ .steps.row{grid-template-columns:repeat(4,1fr)} .steps.row li{padding:66px 20px 20px} .steps.row li::before{left:20px; top:20px} }
+
+/* ---------- 표·아코디언·인용·정보 ---------- */
+.table-wrap{overflow-x:auto; margin-top:28px; border:1px solid var(--line); border-radius:12px}
+table{border-collapse:collapse; width:100%; min-width:520px; font-size:14.5px; background:var(--white)}
+th,td{padding:13px 16px; text-align:left; border-bottom:1px solid var(--line)}
+th{background:var(--paper); font-weight:800; font-size:13.5px; white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td{color:var(--mut)}
+td:first-child{color:var(--ink); font-weight:700}
+.acc{border:1px solid var(--line); border-radius:12px; background:var(--white); margin-top:12px}
+.acc summary{cursor:pointer; padding:15px 18px; font-weight:700; list-style:none; display:flex; align-items:center; gap:8px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{content:"+"; font-weight:800; color:var(--accent); width:18px}
+.acc[open] summary::before{content:"−"}
+.acc-body{padding:0 18px 16px 44px; color:var(--mut); font-size:14.5px}
+.quote{margin:28px 0 0; background:var(--accent-l); border-left:4px solid var(--accent); border-radius:0 16px 16px 0; padding:26px 28px}
+.quote p{font-size:16.5px; margin:0 0 10px}
+.quote cite{font-style:normal; font-weight:800; font-size:14px; color:var(--accent-d)}
+.info-list{margin:28px 0 0; display:grid; gap:0; border-top:2px solid var(--ink)}
+.info-list > div{display:grid; grid-template-columns:140px 1fr; gap:12px; padding:13px 4px; border-bottom:1px solid var(--line)}
+.info-list dt{font-weight:800; font-size:14.5px}
+.info-list dd{margin:0; color:var(--mut); font-size:14.5px}
+
+/* ---------- CTA 밴드 ---------- */
+.cta-band{background:linear-gradient(115deg, var(--hero-a), var(--hero-b)); color:#fff; padding:64px 0}
+.cta-band h2{font-size:clamp(22px,3.2vw,30px); font-weight:800; margin:0 0 10px; letter-spacing:-.02em}
+.cta-band p{color:rgba(255,255,255,.85); max-width:640px; margin:0 0 24px}
+.cta-band .btns .btn.primary{background:var(--white); border-color:var(--white); color:var(--accent-d)}
+.cta-band .btns .btn.primary:hover{background:#F3F4F6}
+
+/* ---------- 연락처 박스 ---------- */
+.contact-box{margin-top:28px; background:var(--white); border:1px solid var(--line); border-radius:16px; padding:10px 24px; display:grid; gap:0; max-width:560px}
+.contact-row{display:flex; align-items:center; gap:14px; padding:15px 0; border-bottom:1px solid var(--line)}
+.contact-row:last-child{border-bottom:0}
+.contact-row .ic{width:22px; height:22px; color:var(--accent); flex:none}
+.contact-row strong{display:block; font-size:13px; color:var(--mut); font-weight:700}
+.contact-row span{font-size:15.5px; font-weight:700}
+
+/* ---------- 홈 배너 ---------- */
+.home-hero{background:linear-gradient(115deg, var(--hero-a) 0%, var(--hero-b) 100%); color:#fff; position:relative; overflow:hidden}
+.home-hero::before{content:""; position:absolute; left:-160px; bottom:-220px; width:520px; height:520px; border-radius:50%; background:rgba(255,255,255,.06)}
+.home-hero::after{content:""; position:absolute; right:-120px; top:-160px; width:460px; height:460px; border-radius:50%; background:rgba(255,255,255,.07)}
+.home-hero .wrap{position:relative; z-index:1; padding-top:52px; padding-bottom:96px; text-align:left}
+.hero-grid{display:grid; gap:36px; align-items:center}
+@media (min-width:960px){ .hero-grid{grid-template-columns:1.05fr .95fr} .home-hero .wrap{padding-top:72px; padding-bottom:118px} }
+.hero-eyebrow{display:inline-block; font-size:13.5px; font-weight:700; color:#fff; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:99px; padding:6px 16px; margin:0 0 18px; letter-spacing:.02em}
+.home-hero h1{font-size:clamp(30px,5vw,50px); font-weight:800; letter-spacing:-.025em; line-height:1.28; margin:0 0 16px; color:#fff}
+.hero-lead{font-size:clamp(15.5px,2.2vw,18.5px); color:rgba(255,255,255,.92); margin:0 0 8px; font-weight:500; max-width:600px}
+.hero-sub{font-size:clamp(14px,2vw,16px); color:rgba(255,255,255,.78); margin:0 0 28px; max-width:600px}
+.hero-status{margin:-4px 0 24px; font-size:14.5px; color:rgba(255,255,255,.9)}
+.hero-status .badge{margin-right:6px; background:rgba(255,255,255,.92); color:var(--gold-d)}
+.hero-badges{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 26px}
+.hero-badges .chip{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); color:#fff}
+.home-hero .btns{margin-bottom:0}
+.hero-links{display:flex; flex-wrap:wrap; gap:10px; margin:0}
+.hero-links .btn{background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.4); color:#fff}
+.hero-links .btn:hover{background:rgba(255,255,255,.22)}
+.hero-links .btn.primary{background:var(--white); border-color:var(--white); color:var(--accent-d)}
+.hero-links .btn.primary:hover{background:#F3F4F6}
+.hero-art{display:block; margin:0}
+.hero-art svg{display:block; width:100%; height:auto; border-radius:20px; background:linear-gradient(180deg, #E4EEF7 0%, #F1F4EF 100%); box-shadow:0 30px 60px rgba(0,0,0,.22); border:6px solid rgba(255,255,255,.35)}
+
+/* ---------- 홈 바로가기 패널 ---------- */
+.quick{position:relative; z-index:2; margin-top:-56px; padding:0 0 8px; background:transparent}
+.quick-grid{display:grid; gap:0; grid-template-columns:repeat(2,1fr); background:var(--white); border-radius:20px; box-shadow:0 18px 50px rgba(20,30,40,.12); border:1px solid var(--line); overflow:hidden}
+@media (min-width:680px){ .quick-grid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:1024px){ .quick-grid{grid-template-columns:repeat(6,1fr)} }
+.quick-item{display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; padding:26px 12px 22px; color:var(--ink); background:var(--white); border-right:1px solid var(--line); border-bottom:1px solid var(--line); transition:background .15s}
+.quick-item:hover{text-decoration:none; background:var(--accent-l)}
+.quick-item .card-ic{margin:0; width:56px; height:56px; border-radius:50%}
+.quick-item .card-ic .ic{width:26px; height:26px}
+.quick-item strong{font-size:15px; font-weight:800}
+.quick-item span{font-size:12.5px; color:var(--mut); line-height:1.5}
+
+/* ---------- 홈 소식 2단 ---------- */
+.news-cols{display:grid; gap:36px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){ .news-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.news-col{min-width:0}
+.news-col-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+.news-col-head h3{font-size:21px; font-weight:800; margin:0}
+.news-col-head .more{font-size:13.5px; font-weight:700; color:var(--mut)}
+.news-col-head .more:hover{color:var(--accent-d)}
+.home-news-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px}
+.home-news-head .more{font-size:14px; font-weight:700}
+
+/* ---------- 넓은 안내 배너 ---------- */
+.band{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; margin-top:28px; padding:34px 36px; border-radius:20px; color:#fff; background:linear-gradient(115deg, var(--hero-a), var(--hero-b)); position:relative; overflow:hidden}
+.band::after{content:""; position:absolute; right:-80px; top:-120px; width:300px; height:300px; border-radius:50%; background:rgba(255,255,255,.08)}
+.band > *{position:relative}
+.band h2{font-size:clamp(20px,2.8vw,26px); font-weight:800; margin:0 0 6px; letter-spacing:-.02em}
+.band p{margin:0; color:rgba(255,255,255,.85); max-width:620px}
+.band .btn{flex:none}
+
+/* ---------- 색 타일 ---------- */
+.tiles{display:grid; gap:16px; margin-top:28px}
+@media (min-width:640px){ .tiles{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1024px){ .tiles{grid-template-columns:repeat(4,1fr)} }
+.tile{display:flex; flex-direction:column; gap:8px; min-height:190px; padding:24px 22px; border-radius:18px; color:#fff; text-decoration:none; position:relative; overflow:hidden; transition:transform .18s, box-shadow .18s}
+.tile:hover{text-decoration:none; transform:translateY(-3px); box-shadow:0 16px 36px rgba(20,30,40,.16)}
+.tile .ic{width:30px; height:30px; opacity:.9}
+.tile h3{font-size:18px; font-weight:800; margin:6px 0 0; color:#fff}
+.tile p{font-size:13.5px; margin:0; color:rgba(255,255,255,.85); flex:1}
+.tile .go{font-size:13px; font-weight:700; color:#fff; opacity:.9}
+.tile.a{background:linear-gradient(135deg, var(--accent), var(--accent-d))}
+.tile.b{background:linear-gradient(135deg, #8C7A56, #6E5E3F)}
+.tile.c{background:linear-gradient(135deg, #5D6E7C, #43525E)}
+.tile.d{background:linear-gradient(135deg, var(--hero-b), var(--hero-a))}
+
+/* ---------- 목표 문장·핵심 사실 ---------- */
+.mission{font-size:clamp(19px,2.8vw,27px); font-weight:800; line-height:1.55; max-width:920px; margin:0; text-wrap:pretty; color:var(--ink); letter-spacing:-.015em}
+.mission em{font-style:normal; color:var(--accent-d); box-shadow:inset 0 -.36em 0 var(--accent-l)}
+.mission + .grid{margin-top:34px}
+.fact-strip{display:grid; gap:12px; margin:28px 0 0; grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:920px){ .fact-strip{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.fact{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:16px 18px}
+.fact dt{font-size:12.5px; color:var(--mut); font-weight:700; letter-spacing:.04em; margin:0 0 4px}
+.fact dd{margin:0; font-size:16.5px; font-weight:800; line-height:1.4; color:var(--ink)}
+
+/* ---------- 정관·조직도·체크리스트·빈 안내 ---------- */
+.law{margin-top:28px; background:var(--white); border:1px solid var(--line); border-radius:16px; padding:24px 26px}
+.law h3{font-size:16.5px; margin:0 0 10px}
+.law p{margin:0 0 10px; font-size:15px}
+.law ol{margin:0 0 12px; padding-left:1.7em; font-size:15px}
+.law li{margin:4px 0}
+.law-note{font-size:13px; color:var(--mut); margin:12px 0 0}
+.org{margin-top:28px; display:flex; flex-direction:column; align-items:center}
+.org-node{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:11px 20px; font-weight:800; font-size:15px; text-align:center; min-width:150px}
+.org-node small{display:block; font-weight:500; font-size:12.5px; color:var(--mut)}
+.org-node.main{background:var(--accent); border-color:var(--accent); color:#fff}
+.org-node.main small{color:rgba(255,255,255,.85)}
+.org-node.side{border-style:dashed}
+.org-line{width:2px; height:20px; background:var(--accent-t)}
+.org-row{display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
+.org-pair{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px}
+.org-pair .dash{width:22px; height:2px; background:var(--accent-t)}
+.check-list{list-style:none; margin:18px 0 0; padding:0; display:grid; gap:9px}
+@media (min-width:640px){ .check-list.two{grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:22px} }
+.check-list li{display:flex; gap:10px; align-items:flex-start; font-size:15px; line-height:1.6}
+.check-list .ic{width:20px; height:20px; color:var(--accent); flex:none; margin-top:2px}
+.empty{display:flex; align-items:center; gap:14px; margin-top:18px; padding:18px 20px; border:1px dashed #C9CED3; border-radius:14px; background:var(--white); color:var(--mut); font-size:14.5px}
+.empty .ic{width:24px; height:24px; flex:none; color:#9AA3AB}
+.empty strong{color:var(--ink)}
+.card .empty{margin-top:12px; padding:12px 14px; font-size:13.5px}
+.card .empty .ic{width:20px; height:20px}
+
+/* ---------- 후원 ---------- */
+.section.give{background:#FBF7EE; border-top:1px solid #EFE4C8; border-bottom:1px solid #EFE4C8}
+.section.give .sec-kicker{color:var(--gold-d)}
+.give-grid{display:grid; gap:28px; align-items:start; margin-top:6px}
+@media (min-width:920px){ .give-grid{grid-template-columns:1.1fr .9fr} }
+.bank{background:var(--white); border:2px solid var(--gold); border-radius:16px; padding:24px 26px; display:grid; gap:6px; max-width:560px; margin-top:28px}
+.give-grid .bank{margin-top:0}
+.bank-name{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:var(--mut); margin:0}
+.bank-name .ic{width:20px; height:20px; color:var(--gold-d)}
+.bank-no{font-size:clamp(22px,4.4vw,30px); font-weight:800; letter-spacing:.02em; font-variant-numeric:tabular-nums; color:var(--ink); line-height:1.3; margin:0}
+.bank-holder{font-size:15px; color:var(--ink); margin:0}
+.bank .btns{margin:10px 0 0}
+.copy-msg{font-size:13.5px; font-weight:700; color:var(--accent-d); min-height:1.5em; margin:4px 0 0}
+.copy-msg:empty{min-height:0; margin:0}
+.trust{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.trust li{display:flex; gap:12px; align-items:flex-start; background:var(--white); border:1px solid #EFE4C8; border-radius:12px; padding:13px 15px; font-size:15px}
+.trust .ic{width:22px; height:22px; flex:none; color:var(--gold-d); margin-top:2px}
+.trust strong{display:block; font-size:15.5px}
+.trust span{color:var(--mut); font-size:14px}
+
+/* ---------- 푸터 ---------- */
+.foot-hills{display:none}
+.site-foot{background:#F1F3F4; color:var(--mut); font-size:14px; border-top:1px solid var(--line)}
+.site-foot a{color:var(--ink)}
+.foot-grid{display:grid; gap:32px; padding:52px 0 32px}
+@media (min-width:880px){ .foot-grid{grid-template-columns:2fr 1fr 1fr} }
+.foot-org strong{display:block; color:var(--ink); font-size:18px; font-weight:800; margin-bottom:10px}
+.foot-org p{margin:0 0 6px; line-height:1.9}
+.foot-col h3{color:var(--ink); font-size:14px; font-weight:800; margin:0 0 12px; letter-spacing:.04em}
+.foot-col ul{list-style:none; margin:0; padding:0}
+.foot-col li{margin-bottom:8px}
+.foot-bottom{border-top:1px solid var(--line); padding:18px 0 28px; font-size:12.5px; color:#7A848D; display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between}
+.home-hero h1.long{font-size:clamp(26px,4.2vw,44px)}
+</style>
+<!--PV-HEAD-END-->
+</head>
+<body>
+<!--PV-BODY-START-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <!-- 아이콘: 24x24, stroke = currentColor -->
+    <symbol id="i-park" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v6M5 20h14"/></g></symbol>
+    <symbol id="i-golf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20V4"/><path d="M8 4l8 3-8 3" fill="currentColor" stroke="none"/><path d="M4.5 20c1.5-1.2 5.5-1.2 7 0"/></g></symbol>
+    <symbol id="i-tennis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="9" rx="5" ry="6.4" transform="rotate(-35 10 9)"/><path d="M13.6 13.8L19 20"/><path d="M6.7 6.8l6.4 4.6M6 10.4l6-4.4"/></g></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.2"/><path d="M4.6 8.6c4 3.2 10.8 3.2 14.8 0M4.6 15.4c4-3.2 10.8-3.2 14.8 0"/></g></symbol>
+    <symbol id="i-youth" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7-5.1-2.9-5.1 2.9 1.1-5.7-4.3-4 5.8-.7z"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10.5 4 5.3 10 4.7 19.4 14 19 19.8 13.5 20 4z"/><path d="M4.7 19.4C9 13.5 13.8 9.4 19 5.4"/></g></symbol>
+    <symbol id="i-culture" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2.2V15"/><circle cx="6.8" cy="17" r="2.4"/><circle cx="15.8" cy="15" r="2.4"/></g></symbol>
+    <symbol id="i-mask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v7a7 7 0 0 1-14 0z"/><path d="M9 14.2a3.6 3.6 0 0 0 6 0"/><path d="M9 8.6h.01M15 8.6h.01" stroke-width="2.4"/></g></symbol>
+    <symbol id="i-edu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10 4.7 7 4.2 4 4.2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2v-14c-3 0-6 .5-8 2z"/><path d="M12 6.2v14"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 4.5l9.5 5-9.5 5z"/><path d="M6.5 11.6v3.9c0 1.6 2.5 2.9 5.5 2.9s5.5-1.3 5.5-2.9v-3.9"/><path d="M21.5 9.5v5"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.4-4.7-9.2-9A5.2 5.2 0 0 1 12 7.2 5.2 5.2 0 0 1 21.2 11c-1.8 4.3-9.2 9-9.2 9z"/></g></symbol>
+    <symbol id="i-hands" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12.5s-3.4-2.2-4.2-4.2A2.4 2.4 0 0 1 12 6.5a2.4 2.4 0 0 1 4.2 1.8c-.8 2-4.2 4.2-4.2 4.2z"/><path d="M3.5 15.5c2.5 3 5.3 4.5 8.5 4.5s6-1.5 8.5-4.5"/></g></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M3.2 19.5c0-3.2 2.3-5.3 5.3-5.3s5.3 2.1 5.3 5.3"/><path d="M15.5 19.5c.3-2.7 1.9-4.2 3.9-4.2 1 0 1.9.4 2.6 1"/></g></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="1.2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.5 20v-3.5h3V20"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h7.5l4 4v14h-11.5z"/><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 15.5v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8.5 3.5V7M15.5 3.5V7"/></g></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13.5" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M6 16.5l4.2-4.2 2.8 2.8 2.4-2.4 2.6 2.6"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 14l4 1.5v3a1.8 1.8 0 0 1-2 1.8C10.5 19.6 4.4 13.5 3.7 6a1.8 1.8 0 0 1 1.8-2z"/></g></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.4l2.8 2.8 5.2-5.8"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9.3" y="3" width="5.4" height="10.5" rx="2.7"/><path d="M5.8 11a6.2 6.2 0 0 0 12.4 0M12 17.2V21M8.5 21h7"/></g></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14.5" cy="5" r="2"/><path d="M14 8.5l-4.2 2.7 2.1 3-4.4 5.3M14 8.5l3.3 2.3 3-.9M11.9 14.2l3.8 1.6 1 4.7"/><path d="M3.5 10.5h3M2.5 14h2.5"/></g></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.3 9.3l4.8 2.7-4.8 2.7z"/></g></symbol>
+
+    <!-- 일러스트: 나무 -->
+    <symbol id="art-tree" viewBox="0 0 60 80">
+      <rect x="27" y="48" width="6" height="26" rx="3" fill="#7A5236"/>
+      <circle cx="30" cy="30" r="22" fill="#4E9459"/>
+      <circle cx="19" cy="38" r="12" fill="#5FA868"/>
+    </symbol>
+    <symbol id="art-tree2" viewBox="0 0 60 80">
+      <rect x="27" y="50" width="6" height="24" rx="3" fill="#7A5236"/>
+      <path d="M30 6L48 52H12z" fill="#3E7F55"/>
+      <path d="M30 20L44 54H16z" fill="#54985F"/>
+    </symbol>
+
+    <!-- 일러스트: 드림스포츠파크 파노라마 -->
+    <symbol id="art-park" viewBox="0 0 1200 340">
+      <circle cx="1020" cy="64" r="52" fill="#F7C56B" opacity="0.3"/>
+      <circle cx="1020" cy="64" r="34" fill="#F7C56B"/>
+      <path d="M170 78c8-14 24-14 32-4 10-8 26-4 28 8H166z" fill="#FFFFFF" opacity="0.85"/>
+      <path d="M760 52c7-12 21-12 28-4 9-7 23-3 25 7H756z" fill="#FFFFFF" opacity="0.7"/>
+      <path d="M84 60l7 4-7 4M104 66l7 4-7 4" stroke="#6B8F71" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- 먼 언덕 -->
+      <path d="M0 212C150 150 330 152 490 196 645 240 765 162 905 176c125 12 215-10 295 8v156H0z" fill="#CBE3BC"/>
+      <!-- 중간 언덕 -->
+      <path d="M0 252c180-46 360-36 520-6 175 33 375-40 545-22 55 6 95 14 135 12v104H0z" fill="#A8D194"/>
+      <!-- 청소년수련시설 -->
+      <g>
+        <rect x="1024" y="176" width="118" height="60" rx="4" fill="#F8F4E9"/>
+        <path d="M1016 178l67-26 67 26z" fill="#3E7F55"/>
+        <rect x="1040" y="192" width="20" height="16" rx="2" fill="#B7D8EA"/>
+        <rect x="1072" y="192" width="20" height="16" rx="2" fill="#B7D8EA"/>
+        <rect x="1104" y="192" width="20" height="16" rx="2" fill="#B7D8EA"/>
+        <rect x="1072" y="216" width="22" height="20" rx="2" fill="#7A5236"/>
+      </g>
+      <!-- 문화·체험 파빌리온 -->
+      <g>
+        <rect x="716" y="200" width="84" height="42" rx="4" fill="#FBF7EE"/>
+        <path d="M710 202c10-18 86-18 96 0z" fill="#DE9A4A"/>
+        <rect x="746" y="216" width="22" height="26" rx="2" fill="#8FBADB"/>
+      </g>
+      <!-- 앞쪽 잔디 -->
+      <path d="M0 340v-40c160-16 300-2 460-6 180-4 340 6 520-2 105-4 165 2 220 10v38z" fill="#8FC578"/>
+      <!-- 산책로 -->
+      <path d="M-20 330c220-36 420-4 640-28 180-20 380 14 600-8" stroke="#F0E4C6" stroke-width="24" fill="none" stroke-linecap="round" opacity="0.95"/>
+      <!-- 연못(생태공원) -->
+      <ellipse cx="948" cy="306" rx="118" ry="24" fill="#AEDCF0"/>
+      <ellipse cx="948" cy="304" rx="84" ry="15" fill="#CDEAF8"/>
+      <path d="M852 296v-18M860 298v-14M1044 294v-16" stroke="#4F8D57" stroke-width="3" stroke-linecap="round"/>
+      <!-- 테니스 코트 -->
+      <g>
+        <rect x="86" y="252" width="196" height="66" rx="7" fill="#4D9AC9"/>
+        <rect x="100" y="261" width="168" height="48" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+        <path d="M184 255v60" stroke="#EAF4FA" stroke-width="3"/>
+        <path d="M184 252v-8M100 309h168" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+      </g>
+      <!-- 파크골프 그린 -->
+      <g>
+        <ellipse cx="580" cy="300" rx="112" ry="26" fill="#7FC069"/>
+        <circle cx="630" cy="302" r="4.5" fill="#3E6B34"/>
+        <path d="M630 300v-56" stroke="#7A5236" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M630 244l34 10-34 10z" fill="#F2A93B"/>
+      </g>
+      <!-- 나무들 -->
+      <use href="#art-tree" x="330" y="168" width="60" height="80"/>
+      <use href="#art-tree2" x="410" y="182" width="52" height="70"/>
+      <use href="#art-tree" x="860" y="180" width="48" height="64"/>
+      <use href="#art-tree2" x="1152" y="196" width="44" height="60"/>
+      <use href="#art-tree" x="14" y="196" width="52" height="70"/>
+      <use href="#art-tree2" x="654" y="196" width="40" height="54"/>
+      <!-- 사람들: 가족 산책 -->
+      <g stroke-linecap="round">
+        <circle cx="778" cy="292" r="6" fill="#F1C9A8"/><rect x="771" y="298" width="14" height="22" rx="7" fill="#3E7CB0"/>
+        <circle cx="798" cy="294" r="6" fill="#F1C9A8"/><rect x="791" y="300" width="14" height="20" rx="7" fill="#D96D6D"/>
+        <circle cx="815" cy="300" r="4.5" fill="#F1C9A8"/><rect x="810" y="305" width="10" height="14" rx="5" fill="#F2A93B"/>
+      </g>
+      <!-- 파크골프 치는 사람 -->
+      <g>
+        <circle cx="516" cy="278" r="6" fill="#F1C9A8"/>
+        <rect x="509" y="284" width="14" height="22" rx="7" fill="#4E8F5B"/>
+        <path d="M522 292l16 14" stroke="#8A8F94" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="542" cy="307" r="2.5" fill="#FFFFFF"/>
+      </g>
+      <!-- 달리는 청소년 -->
+      <g>
+        <circle cx="252" cy="228" r="5.5" fill="#F1C9A8"/>
+        <rect x="246" y="233" width="12" height="18" rx="6" fill="#E0B23C"/>
+        <path d="M236 236h-8M234 242h-6" stroke="#B9CDBE" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <!-- 일러스트: 프리푸터 언덕 스트립 -->
+    <symbol id="art-hills" viewBox="0 0 1200 110" preserveAspectRatio="none">
+      <path d="M0 78C170 38 360 40 540 66 730 94 920 34 1080 50c45 5 85 12 120 10v50H0z" fill="#CBE3BC"/>
+      <path d="M0 96c210-30 420-12 610-24 200-13 400 22 590 6v32H0z" fill="#A8D194"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 협동조합 사이트 추가 아이콘 -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-tools" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.4-.4-2.5z"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5M12 16V7M17 16V9"/></g></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5l4-3.5 3.5 1.2L12 7l2 1.2L17.5 7l4 3.5"/><path d="M6.5 13l3.4 3.4a1.3 1.3 0 0 0 1.9 0l.3-.3a1.3 1.3 0 0 0 1.9 0l.5-.5a1.3 1.3 0 0 0 0-1.9L11 10.2"/><path d="M2.5 10.5l4 2.5M21.5 10.5L18 13.5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.8v5.2c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6.3z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
+    <symbol id="i-coop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.6-3 2.6-4.6 5-4.6s4.4 1.6 5 4.6M11 19c.6-3 2.6-4.6 5-4.6s4.4 1.6 5 4.6"/></g></symbol>
+    <symbol id="i-gov" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5z"/><path d="M5 10v7M9.7 10v7M14.3 10v7M19 10v7M3 20h18"/></g></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- ==================== 헤더 ==================== -->
+<header class="site-head dense">
+  <div class="topbar">
+    <div class="wrap">
+      <span>한국문화협동조합 · 서초구청과 설립 협의 중</span>
+      <ul>
+        <li><a href="https://deephoony.github.io/kcsf/" target="_blank" rel="noopener">한국문화체육연합회</a></li>
+        <li><a href="https://deephoony.github.io/kctri/" target="_blank" rel="noopener">한국문화관광연구소</a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> <a href="tel:025483303">02-548-3303</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="head-bar">
+    <a class="logo" href="#/home" aria-label="한국문화협동조합 홈으로">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#137267"/>
+        <circle cx="28.5" cy="11" r="3.8" fill="#F2A93B"/>
+        <path d="M8.5 29V19.5L20 12.2l11.5 7.3V29" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M15.8 29v-5a4.2 4.2 0 0 1 8.4 0v5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+        <path d="M5 31.5h30" stroke="#9ED3C9" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-txt">
+        <strong>한국문화협동조합</strong>
+        <small>문화와 체육으로 지역의 미래를 만듭니다</small>
+      </span>
+    </a>
+    <span class="ver-badge" title="검토용 시안입니다">시안</span>
+    <nav class="gnb" id="gnb" aria-label="주 메뉴">
+      <ul>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="about" href="#/about">협동조합 소개</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="협동조합 소개 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/about/purpose">설립목적</a>
+            <a href="#/about/overview">협동조합 개요</a>
+            <a href="#/about/org">조직도</a>
+            <a href="#/about/officers">이사장·임원 소개</a>
+            <a href="#/about/rules">정관 및 주요 규정</a>
+            <a href="#/about/info">사업자·법인 관련 정보</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="biz" href="#/biz">주요 사업</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="주요 사업 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/biz/sports">체육시설 운영사업</a>
+            <a href="#/biz/culture">문화시설 운영사업</a>
+            <a href="#/biz/life">생활체육 활성화사업</a>
+            <a href="#/biz/youth">청소년·교육사업</a>
+            <a href="#/biz/local">지역문화 활성화사업</a>
+            <a href="#/biz/public">공공시설 위탁운영사업</a>
+            <a href="#/biz/gov">지자체 협력사업</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="park" href="#/park">드림스포츠파크</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="드림스포츠파크 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/park/overview">조성사업 개요</a>
+            <a href="#/park/why">사업 추진배경</a>
+            <a href="#/park/facilities">주요 시설</a>
+            <a href="#/park/sports">체육시설</a>
+            <a href="#/park/culture">문화·교육시설</a>
+            <a href="#/park/youth">청소년 시설</a>
+            <a href="#/park/economy">지역경제 활성화</a>
+            <a href="#/park/gov">지자체 협력방안</a>
+            <a href="#/park/plan">향후 운영계획</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="consign" href="#/consign">위탁운영사업</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="위탁운영사업 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/consign/sports">체육시설 위탁운영</a>
+            <a href="#/consign/culture">문화시설 위탁운영</a>
+            <a href="#/consign/youth">청소년시설 운영</a>
+            <a href="#/consign/park">공원·생활체육시설 운영</a>
+            <a href="#/consign/program">프로그램 기획·운영</a>
+            <a href="#/consign/facility">시설관리 및 운영지원</a>
+            <a href="#/consign/gov">지자체 공공시설 협력</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="record" href="#/record">사업실적</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="사업실적 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/record/gov">지자체 협력사업</a>
+            <a href="#/record/sports">체육사업</a>
+            <a href="#/record/culture">문화사업</a>
+            <a href="#/record/edu">교육사업</a>
+            <a href="#/record/event">행사·대회</a>
+            <a href="#/record/facility">시설운영 실적</a>
+            <a href="#/record/mou">MOU 및 협약</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="partner" href="#/partner">지자체·기관 협력</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="지자체·기관 협력 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/partner/proposal">지자체 제안사업</a>
+            <a href="#/partner/ppp">민관협력사업</a>
+            <a href="#/partner/consign">공공시설 위탁사업</a>
+            <a href="#/partner/mou">업무협약</a>
+            <a href="#/partner/contest">공모사업</a>
+            <a href="#/partner/inquiry">사업제안 문의</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="archive" href="#/archive">자료실</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="자료실 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/archive/plan">사업계획서</a>
+            <a href="#/archive/proposal">제안서</a>
+            <a href="#/archive/promo">홍보자료</a>
+            <a href="#/archive/press">보도자료</a>
+            <a href="#/archive/photo">사진자료</a>
+            <a href="#/archive/law">관련 법령·자료</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="member" href="#/member">조합원</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="조합원 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/member/guide">조합원 가입안내</a>
+            <a href="#/member/apply">가입신청</a>
+            <a href="#/member/benefit">조합원 혜택</a>
+            <a href="#/member/activity">조합원 활동</a>
+            <a href="#/member/notice">공지사항</a>
+          </div>
+        </li>
+        <li class="has-drop">
+          <div class="gnb-row">
+            <a class="gnb-link" data-route="contact" href="#/contact">문의</a>
+            <button class="drop-toggle" type="button" aria-expanded="false" aria-label="문의 하위 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div class="drop">
+            <a href="#/contact/biz">사업제휴</a>
+            <a href="#/contact/consign">시설 위탁운영 문의</a>
+            <a href="#/contact/gov">지자체 협력 문의</a>
+            <a href="#/contact/member">조합원 가입 문의</a>
+          </div>
+        </li>
+      </ul>
+      <div class="gnb-cta">
+        <a class="btn warm" href="#/member/apply">조합원 가입</a>
+        <a class="btn primary" href="#/partner/inquiry">사업제안 문의</a>
+      </div>
+    </nav>
+    <a class="btn warm head-cta" href="#/member/apply">조합원 가입</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기">
+      <svg class="ico-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ==================== 홈 ==================== -->
+<section class="page" id="page-home" data-title="홈">
+
+  <div class="home-hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="hero-eyebrow">문화와 체육으로 지역의 미래를 만드는</p>
+          <h1>한국문화협동조합</h1>
+          <p class="hero-lead">문화와 체육으로 지역의 가치를 높이고, 사람과 지역을 연결하는 전문 시설운영 협동조합</p>
+          <p class="hero-status"><span class="badge">설립 협의 중</span> 서초구청과 설립을 협의하고 있습니다.</p>
+          <nav class="hero-links" aria-label="바로가기">
+            <a class="btn primary" href="#/park">드림스포츠파크 조성사업 소개</a>
+            <a class="btn" href="#/consign">체육시설·문화시설 위탁운영</a>
+            <a class="btn" href="#/partner">지자체 협력사업</a>
+            <a class="btn" href="#/contact">문의하기</a>
+          </nav>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 1200 340" role="img" aria-label="파크골프장, 테니스장, 청소년시설, 문화시설, 생태공원이 어우러진 드림스포츠파크 일러스트">
+            <use href="#art-park"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick">
+    <div class="wrap">
+      <div class="quick-grid">
+        <a class="quick-item" href="#/about">
+          <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-coop"/></svg></span>
+          <strong>협동조합 소개</strong><span>설립목적·정관</span>
+        </a>
+        <a class="quick-item" href="#/biz">
+          <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg></span>
+          <strong>주요 사업</strong><span>일곱 가지 사업</span>
+        </a>
+        <a class="quick-item" href="#/park">
+          <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-park"/></svg></span>
+          <strong>드림스포츠파크</strong><span>영종 조성사업</span>
+        </a>
+        <a class="quick-item" href="#/consign">
+          <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span>
+          <strong>위탁운영사업</strong><span>체육·문화시설</span>
+        </a>
+        <a class="quick-item" href="#/partner">
+          <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></span>
+          <strong>지자체·기관 협력</strong><span>민관협력·위탁</span>
+        </a>
+        <a class="quick-item" href="#/member">
+          <span class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
+          <strong>조합원</strong><span>가입안내·혜택</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <p class="sec-kicker">우리의 목표</p>
+      <p class="mission">한국문화협동조합은 <em>드림스포츠파크 조성 이후</em> <span class="nw">체육·문화시설을</span> 효율적으로 운영하고, 나아가 <em>지자체 및 공공기관의 시설을 위탁받아 운영</em>하는 것을 목표로 합니다.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-park"/></svg></div>
+          <h3>드림스포츠파크 운영</h3>
+          <p>드림스포츠파크가 조성되면 체육·문화시설을 효율적으로 운영하는 역할을 맡습니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-gov"/></svg></div>
+          <h3>공공시설 위탁운영</h3>
+          <p>지자체와 공공기관의 체육·문화시설을 위탁받아 운영하는 것을 목표로 합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-coop"/></svg></div>
+          <h3>조합원과 함께</h3>
+          <p>조합원이 함께 참여하고 이용하는 협동조합 방식으로 사람과 지역을 연결합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업</p>
+      <h2 class="sec-title">시설 운영부터 지역 협력까지, 일곱 가지 사업</h2>
+      <div class="tiles">
+        <a class="tile a" href="#/biz/sports"><svg class="ic" aria-hidden="true"><use href="#i-golf"/></svg><h3>① 체육시설 운영</h3><p>지역 체육시설을 안전하고 효율적으로 운영합니다.</p><span class="go">바로가기 →</span></a>
+        <a class="tile d" href="#/biz/culture"><svg class="ic" aria-hidden="true"><use href="#i-mask"/></svg><h3>② 문화시설 운영</h3><p>지역 문화시설의 운영과 프로그램을 맡습니다.</p><span class="go">바로가기 →</span></a>
+        <a class="tile c" href="#/biz/life"><svg class="ic" aria-hidden="true"><use href="#i-run"/></svg><h3>③ 생활체육 활성화</h3><p>생활체육 종목 지도자 교육과 자격증 발급으로 저변을 넓힙니다.</p><span class="go">바로가기 →</span></a>
+        <a class="tile b" href="#/biz/youth"><svg class="ic" aria-hidden="true"><use href="#i-youth"/></svg><h3>④ 청소년·교육</h3><p>청소년 프로그램과 조합원·직원 교육·훈련을 운영합니다.</p><span class="go">바로가기 →</span></a>
+      </div>
+      <div class="grid cols-3">
+        <a class="card" href="#/biz/local">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-culture"/></svg></div>
+          <h3>⑤ 지역문화 활성화사업</h3>
+          <p>지역사회를 위한 문화·체육 활동을 펼칩니다.</p>
+        </a>
+        <a class="card" href="#/biz/public">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></div>
+          <h3>⑥ 공공시설 위탁운영사업</h3>
+          <p>지자체·공공기관의 체육·문화시설을 위탁받아 운영합니다.</p>
+        </a>
+        <a class="card" href="#/biz/gov">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div>
+          <h3>⑦ 지자체 협력사업</h3>
+          <p>유휴부지와 공공시설을 활용한 민관협력사업을 함께 추진합니다.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <p class="sec-kicker">대표 사업</p>
+      <h2 class="sec-title">영종 드림스포츠파크 <span class="badge">조성 추진 중</span></h2>
+      <p class="sec-sub">"대한민국을 대표하는 문화·교육·예술·스포츠·관광 융합 국제복합단지"</p>
+      <div class="feature">
+        <div class="feature-ill">
+          <svg viewBox="0 0 1200 340" role="img" aria-label="드림스포츠파크 조성 구상 일러스트">
+            <use href="#art-park"/>
+          </svg>
+        </div>
+        <div class="feature-body">
+          <h3>인천국제공항과 인접한 입지의 복합개발 프로젝트</h3>
+          <p>문화·교육·예술·스포츠·관광·자연생태를 융합하고, 민간기업·금융기관·공공기관이 함께 참여하는 민관협력(PPP) 모델로 장기적이고 지속 가능한 개발을 목표로 합니다. 한국문화협동조합은 조성 이후 시설 운영을 맡는 것을 목표로 합니다.</p>
+          <div class="chip-row">
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-golf"/></svg>국제 파크골프장</span>
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-tennis"/></svg>테니스·피클볼·배드민턴</span>
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-mask"/></svg>공연·K-컬처 시설</span>
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-youth"/></svg>청소년수련원</span>
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>자연공원·꽃축제 정원</span>
+          </div>
+          <div class="btns"><a class="btn primary" href="#/park">드림스포츠파크 자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+      <dl class="fact-strip">
+        <div class="fact"><dt>위치</dt><dd>인천광역시 영종구 미단시티 공원 및 유휴부지</dd></div>
+        <div class="fact"><dt>면적</dt><dd>약 165,000㎡</dd></div>
+        <div class="fact"><dt>사업 방식</dt><dd>민관협력(PPP) · BTO</dd></div>
+        <div class="fact"><dt>추진주체</dt><dd>4개 기관 공동 추진</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="section alt">
+    <div class="wrap">
+      <p class="sec-kicker">위탁운영사업</p>
+      <h2 class="sec-title">체육시설·문화시설, 전문적으로 위탁운영합니다</h2>
+      <p class="sec-sub">정관 제61조에 따라 지역 문화시설과 체육시설의 위탁 운영 사업을 합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><a href="#/consign/sports">체육시설 위탁운영</a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><a href="#/consign/culture">문화시설 위탁운영</a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><a href="#/consign/youth">청소년시설 운영</a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><a href="#/consign/park">공원·생활체육시설 운영</a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><a href="#/consign/program">프로그램 기획·운영</a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><a href="#/consign/facility">시설관리 및 운영지원</a></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><a href="#/consign/gov">지자체 공공시설 협력</a></li>
+      </ul>
+      <div class="band">
+        <div>
+          <h2>조성부터 운영까지, 지자체와 함께합니다</h2>
+          <p>지역의 유휴부지와 공공시설을 새로운 문화·체육공간으로 만드는 협력 방식입니다. 사업 제안·문의부터 여건 검토, 협약, 운영까지 함께합니다.</p>
+        </div>
+        <a class="btn white lg" href="#/contact/gov">지자체 협력 문의</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <h2>조합원 가입 희망 신청을 받고 있습니다</h2>
+      <p>조합원 가입과 출자는 설립 절차를 마친 뒤 정식으로 안내합니다.</p>
+      <div class="btns"><a class="btn primary lg" href="#/member/guide">조합원 가입안내</a><a class="btn ghost lg" href="#/contact">문의하기</a></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ==================== 협동조합 소개 ==================== -->
+<section class="page" id="page-about" data-title="협동조합 소개" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 협동조합 소개</p>
+      <h1>협동조합 소개</h1>
+      <p class="lead">사람과 지역을 연결하는 전문 시설운영 협동조합, 한국문화협동조합을 소개합니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="협동조합 소개 하위 메뉴">
+    <div class="wrap">
+      <a href="#/about/purpose">설립목적</a>
+      <a href="#/about/overview">협동조합 개요</a>
+      <a href="#/about/org">조직도</a>
+      <a href="#/about/officers">이사장·임원 소개</a>
+      <a href="#/about/rules">정관 및 주요 규정</a>
+      <a href="#/about/info">사업자·법인 관련 정보</a>
+    </div>
+  </nav>
+
+  <div class="section" id="about-purpose">
+    <div class="wrap">
+      <p class="sec-kicker">설립목적</p>
+      <h2 class="sec-title">시설을 짓는 데서 멈추지 않고, 잘 운영하기 위해</h2>
+      <p class="mission">한국문화협동조합은 <em>드림스포츠파크 조성 이후</em> <span class="nw">체육·문화시설을</span> 효율적으로 운영하고, 나아가 <em>지자체 및 공공기관의 시설을 위탁받아 운영</em>하는 것을 목표로 합니다.</p>
+      <div class="grid cols-4">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-park"/></svg></div>
+          <h3>효율적인 시설 운영</h3>
+          <p>드림스포츠파크의 체육·문화시설을 효율적으로 운영합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-gov"/></svg></div>
+          <h3>공공시설 위탁운영</h3>
+          <p>지자체와 공공기관의 체육·문화시설을 위탁받아 운영합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></div>
+          <h3>생활체육 지도자 양성</h3>
+          <p>정관에 따라 생활체육 종목 지도자 교육과 자격증 발급을 추진합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></div>
+          <h3>지역사회와 함께</h3>
+          <p>조합의 홍보와 지역사회를 위한 사업으로 지역의 가치를 높입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="about-overview">
+    <div class="wrap">
+      <p class="sec-kicker">협동조합 개요</p>
+      <h2 class="sec-title">한국문화협동조합은 이런 곳입니다</h2>
+      <dl class="info-list">
+        <div><dt>명칭</dt><dd>한국문화협동조합</dd></div>
+        <div><dt>형태</dt><dd>「협동조합 기본법」에 따른 협동조합(설립 추진 중)</dd></div>
+        <div><dt>목표</dt><dd>드림스포츠파크 체육·문화시설 운영, 지자체·공공기관 시설 위탁운영</dd></div>
+        <div><dt>주요 사업</dt><dd>문화·체육시설 위탁 운영, 생활체육 종목 지도자 교육 및 자격증 발급, 조합원·직원 교육, 조합 간 협력, 지역사회를 위한 사업</dd></div>
+        <div><dt>설립 현황</dt><dd><span class="badge warm">설립 협의 중</span> 서초구청과 설립을 협의하고 있습니다.</dd></div>
+        <div><dt>소재지</dt><dd>서울특별시 서초구(설립 후 확정) <!-- TODO: 확정 주소 --></dd></div>
+      </dl>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-coop"/></svg></div>
+          <h3>조합원이 함께 만듭니다</h3>
+          <p>조합원이 출자하고 사업을 이용하며, 조합의 주인으로 참여합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <h3>1인 1표로 결정합니다</h3>
+          <p>출자 규모와 관계없이 조합원 한 사람이 한 표씩, 총회에서 중요한 일을 정합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <h3>법령과 정관에 따라 운영합니다</h3>
+          <p>조합의 사업은 관계 법령에서 정한 목적·요건·절차·방법에 따라 시행합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="about-org">
+    <div class="wrap">
+      <p class="sec-kicker">조직도</p>
+      <h2 class="sec-title">조직도 <span class="badge soon">예시</span></h2>
+      <p class="sec-sub">협동조합의 기본 기관을 중심으로 한 구성입니다. 사무국 이하 부서 구성은 확정되는 대로 게재합니다.</p>
+      <!-- TODO: 확정된 조직도로 교체 -->
+      <div class="org" role="img" aria-label="총회 아래 이사회와 감사, 이사회 아래 이사장, 이사장 아래 사무국과 사업 부서로 이어지는 조직도(예시)">
+        <div class="org-node main">총회<small>조합원 전원</small></div>
+        <div class="org-line"></div>
+        <div class="org-pair">
+          <div class="org-node">이사회</div>
+          <span class="dash"></span>
+          <div class="org-node side">감사</div>
+        </div>
+        <div class="org-line"></div>
+        <div class="org-node">이사장</div>
+        <div class="org-line"></div>
+        <div class="org-node">사무국</div>
+        <div class="org-line"></div>
+        <div class="org-row">
+          <div class="org-node">시설운영<small>체육·문화시설</small></div>
+          <div class="org-node">프로그램·교육<small>생활체육·청소년</small></div>
+          <div class="org-node">대외협력<small>지자체·기관</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="about-officers">
+    <div class="wrap">
+      <p class="sec-kicker">이사장·임원 소개</p>
+      <h2 class="sec-title">함께 이끄는 사람들</h2>
+      <p class="sec-sub">이사장과 임원진의 성함과 약력은 확정되는 대로 게재합니다.</p>
+      <!-- TODO: 이사장·임원 성함과 약력 -->
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></div>
+          <h3>이사장</h3>
+          <p>조합을 대표하고 이사회의 의장으로 업무를 총괄합니다. <span class="badge soon">추후 게재</span></p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></div>
+          <h3>이사</h3>
+          <p>이사회에서 사업계획과 수지예산 등 조합 운영의 중요한 사항을 심의합니다. <span class="badge soon">추후 게재</span></p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <h3>감사</h3>
+          <p>조합의 업무와 재산 상태를 살펴 투명한 운영을 돕습니다. <span class="badge soon">추후 게재</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="about-rules">
+    <div class="wrap">
+      <p class="sec-kicker">정관 및 주요 규정</p>
+      <h2 class="sec-title">정관 제6장 사업과 집행</h2>
+      <p class="sec-sub">정관 가운데 사업에 관한 조문입니다. 정관 전문과 주요 규정은 자료실에 게재할 예정입니다.</p>
+      <div class="law">
+        <h3>제61조(사업의 종류)</h3>
+        <p>① 이 조합은 그 목적을 달성하기 위하여 다음 각 호의 사업을 할 수 있다.</p>
+        <ol>
+          <li>지역 문화시설의 위탁 운영 사업</li>
+          <li>지역 체육시설의 위탁 운영 사업</li>
+          <li>생활체육 종목 지도자 교육 및 자격증 발급</li>
+          <li>위 각 호의 사업에 부대되는 일체의 사업</li>
+          <li>조합원과 직원에 대한 상담, 교육·훈련 및 정보제공</li>
+          <li>조합 간 협력을 위한 사업</li>
+          <li>조합의 홍보 및 지역사회를 위한 사업</li>
+        </ol>
+        <p>② 조합의 사업은 관계 법령에서 정하는 목적·요건·절차·방법 등에 따라 적법하고 타당하게 시행되어야 한다.</p>
+        <p>③ 제1항과 제2항에도 불구하고 조합은 「통계법」 제22조제1항에 따라 통계청장이 고시하는 한국표준산업분류에 의한 금융 및 보험업을 영위할 수 없다.</p>
+      </div>
+      <div class="law">
+        <h3>제62조(사업의 이용)</h3>
+        <p>조합은 조합원이 이용하는 데에 지장이 없는 범위에서 조합원이 아닌 자에게 사업을 이용하게 할 수 있다.</p>
+      </div>
+      <div class="law">
+        <h3>제63조(사업계획과 수지예산)</h3>
+        <p>이사회는 매 회계연도 경과 후 3개월 이내에 해당 연도의 사업계획을 수립하고 동 계획의 집행에 필요한 수지예산을 편성하여 총회의 의결을 받아야 한다.</p>
+      </div>
+      <p class="law-note">정관 전문 <span class="badge soon">준비 중</span> <!-- TODO: 정관 전문 PDF 게재 --></p>
+    </div>
+  </div>
+
+  <div class="section alt" id="about-info">
+    <div class="wrap">
+      <p class="sec-kicker">사업자·법인 관련 정보</p>
+      <h2 class="sec-title">사업자·법인 정보</h2>
+      <p class="sec-sub">현재 서초구청과 설립을 협의하고 있습니다. 설립 절차를 마친 뒤 사업자등록 및 법인 등기 정보를 게재합니다.</p>
+      <!-- TODO: 협동조합 사업자등록증·법인 등기 정보 -->
+      <dl class="info-list">
+        <div><dt>상호</dt><dd>한국문화협동조합</dd></div>
+        <div><dt>대표자</dt><dd><span class="badge soon">추후 게재</span></dd></div>
+        <div><dt>사업자등록번호</dt><dd><span class="badge soon">추후 게재</span></dd></div>
+        <div><dt>법인등록번호</dt><dd><span class="badge soon">추후 게재</span></dd></div>
+        <div><dt>소재지</dt><dd><span class="badge soon">추후 게재</span></dd></div>
+        <div><dt>업태·종목</dt><dd><span class="badge soon">추후 게재</span></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <h2>한국문화협동조합과 함께해 주세요</h2>
+      <p>조합원으로, 협력 파트너로 함께하시는 분들이 지역의 문화·체육시설을 더 가치 있게 만듭니다.</p>
+      <div class="btns"><a class="btn primary lg" href="#/member/guide">조합원 가입안내</a><a class="btn ghost lg" href="#/contact">문의하기</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 주요 사업 ==================== -->
+<section class="page" id="page-biz" data-title="주요 사업" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 주요 사업</p>
+      <h1>주요 사업</h1>
+      <p class="lead">시설 운영부터 생활체육, 청소년·교육, 지역 협력까지 한국문화협동조합의 일곱 가지 사업입니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="주요 사업 하위 메뉴">
+    <div class="wrap">
+      <a href="#/biz/sports">체육시설 운영</a>
+      <a href="#/biz/culture">문화시설 운영</a>
+      <a href="#/biz/life">생활체육 활성화</a>
+      <a href="#/biz/youth">청소년·교육</a>
+      <a href="#/biz/local">지역문화 활성화</a>
+      <a href="#/biz/public">공공시설 위탁운영</a>
+      <a href="#/biz/gov">지자체 협력</a>
+    </div>
+  </nav>
+
+  <div class="section" id="biz-sports">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업 ①</p>
+      <h2 class="sec-title">체육시설 운영사업</h2>
+      <p class="sec-sub">드림스포츠파크의 체육시설과 지역 체육시설을 효율적으로 운영합니다.</p>
+      <p>드림스포츠파크가 조성되면 국제 파크골프장, 테니스센터, 피클볼·배드민턴센터 같은 체육시설의 운영을 맡는 것을 목표로 합니다. 시설 이용 관리와 안전 관리, 종목별 프로그램 운영까지 이용자가 편하게 찾을 수 있는 시설을 만듭니다.</p>
+      <div class="chip-row">
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-golf"/></svg>국제 파크골프장</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-tennis"/></svg>테니스센터</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>피클볼·배드민턴센터</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-run"/></svg>3×3 농구·풋살장·족구장</span>
+      </div>
+      <p class="card-note">정관 근거: 제61조 제1항 제2호 지역 체육시설의 위탁 운영 사업</p>
+    </div>
+  </div>
+
+  <div class="section alt" id="biz-culture">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업 ②</p>
+      <h2 class="sec-title">문화시설 운영사업</h2>
+      <p class="sec-sub">공연장과 문화·체험 공간을 지역의 문화 거점으로 운영합니다.</p>
+      <p>공연장, 영상콘텐츠센터, K-컬처 공연시설 등 문화시설의 운영을 맡고, 주민과 방문객이 함께 즐기는 공연·전시·체험 프로그램을 기획합니다.</p>
+      <div class="chip-row">
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-mask"/></svg>공연장</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg>영화제작소·영상콘텐츠센터</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>K-컬처 공연시설</span>
+      </div>
+      <p class="card-note">정관 근거: 제61조 제1항 제1호 지역 문화시설의 위탁 운영 사업</p>
+    </div>
+  </div>
+
+  <div class="section" id="biz-life">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업 ③</p>
+      <h2 class="sec-title">생활체육 활성화사업</h2>
+      <p class="sec-sub">생활체육 종목 지도자를 기르고, 누구나 참여하는 생활체육을 넓힙니다.</p>
+      <p>정관에 따라 생활체육 종목 지도자 교육과 자격증 발급 사업을 추진합니다. 교육을 마친 지도자가 체육시설의 강습과 프로그램을 이끌 수 있도록 연계합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>생활체육 종목 지도자 교육</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>자격증 발급</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>종목별 강습·레슨 프로그램</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>소모임과 생활체육 대회</li>
+      </ul>
+      <p class="card-note">정관 근거: 제61조 제1항 제3호 · 자격증 과정의 명칭과 세부 기준은 확정되는 대로 안내합니다.</p>
+    </div>
+  </div>
+
+  <div class="section alt" id="biz-youth">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업 ④</p>
+      <h2 class="sec-title">청소년·교육사업</h2>
+      <p class="sec-sub">청소년의 성장과 조합원·직원의 역량을 함께 키웁니다.</p>
+      <p>드림스포츠파크에 계획된 청소년·교육시설의 운영을 준비하고, 조합원과 직원에게 상담, 교육·훈련 및 정보를 제공합니다.</p>
+      <div class="chip-row">
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-youth"/></svg>청소년수련원</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>국제청소년교류센터</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg>스포츠아카데미</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-edu"/></svg>AI·미디어 체험시설</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>어린이 체험관</span>
+      </div>
+      <p class="card-note">정관 근거: 제61조 제1항 제5호 조합원과 직원에 대한 상담, 교육·훈련 및 정보제공</p>
+    </div>
+  </div>
+
+  <div class="section" id="biz-local">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업 ⑤</p>
+      <h2 class="sec-title">지역문화 활성화사업</h2>
+      <p class="sec-sub">문화와 체육으로 지역에 활력을 더합니다.</p>
+      <p>문화공연과 축제, 사계절 꽃축제 정원처럼 주민과 방문객이 함께하는 행사를 운영하고, 다른 협동조합과 협력하며 지역사회를 위한 사업을 펼칩니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>문화공연 및 축제</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>사계절 꽃축제</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>조합 간 협력 사업</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>조합 홍보 및 지역사회를 위한 사업</li>
+      </ul>
+      <p class="card-note">정관 근거: 제61조 제1항 제6호·제7호</p>
+    </div>
+  </div>
+
+  <div class="section alt" id="biz-public">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업 ⑥</p>
+      <h2 class="sec-title">공공시설 위탁운영사업</h2>
+      <p class="sec-sub">지자체와 공공기관의 체육·문화시설을 위탁받아 운영합니다.</p>
+      <p>공공시설의 설치 목적에 맞게 시설 관리와 프로그램 운영을 함께 맡습니다. 조합의 사업은 관계 법령에서 정하는 목적·요건·절차·방법에 따라 적법하고 타당하게 시행합니다.</p>
+      <div class="btns"><a class="btn primary" href="#/consign">위탁운영사업 자세히 보기</a></div>
+      <p class="card-note">정관 근거: 제61조 제1항 제1호·제2호, 제2항</p>
+    </div>
+  </div>
+
+  <div class="section" id="biz-gov">
+    <div class="wrap">
+      <p class="sec-kicker">주요 사업 ⑦</p>
+      <h2 class="sec-title">지자체 협력사업</h2>
+      <p class="sec-sub">지역의 유휴부지와 공공시설을 활용한 민관협력사업을 함께 추진합니다.</p>
+      <p>영종 드림스포츠파크처럼 민간 제안형 민관협력(PPP) 방식의 사업에 추진주체로 참여하고, 전국 지자체와의 협력을 넓혀 가고자 합니다.</p>
+      <div class="btns"><a class="btn primary" href="#/partner">지자체·기관 협력 보기</a><a class="btn" href="#/park">드림스포츠파크 보기</a></div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <h2>우리 지역의 시설, 함께 운영해 보시겠어요?</h2>
+      <p>체육·문화시설 위탁운영과 민관협력사업에 관한 제안과 문의를 기다립니다.</p>
+      <div class="btns"><a class="btn primary lg" href="#/partner/inquiry">사업제안 문의</a><a class="btn ghost lg" href="#/member/guide">조합원 가입안내</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 드림스포츠파크 (1/2) ==================== -->
+<section class="page" id="page-park" data-title="드림스포츠파크" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 드림스포츠파크</p>
+      <h1>드림스포츠파크</h1>
+      <p class="lead">대한민국을 대표하는 문화·교육·예술·스포츠·관광 융합 국제복합단지, 영종 드림스포츠파크 조성사업을 소개합니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="드림스포츠파크 하위 메뉴">
+    <div class="wrap">
+      <a href="#/park/overview">조성사업 개요</a>
+      <a href="#/park/why">사업 추진배경</a>
+      <a href="#/park/facilities">주요 시설</a>
+      <a href="#/park/sports">체육시설</a>
+      <a href="#/park/culture">문화·교육시설</a>
+      <a href="#/park/youth">청소년 시설</a>
+      <a href="#/park/economy">지역경제 활성화</a>
+      <a href="#/park/gov">지자체 협력방안</a>
+      <a href="#/park/plan">향후 운영계획</a>
+    </div>
+  </nav>
+
+  <div class="section" id="park-overview">
+    <div class="wrap">
+      <p class="sec-kicker">조성사업 개요</p>
+      <h2 class="sec-title">영종 드림스포츠파크 조성사업 <span class="badge">조성 추진 중</span></h2>
+      <p class="sec-sub">인천국제공항과 인접한 입지를 활용하여 문화·교육·예술·스포츠·관광·자연생태를 융합한 복합개발 프로젝트입니다.</p>
+      <div class="feature">
+        <div class="feature-ill">
+          <svg viewBox="0 0 1200 340" role="img" aria-label="드림스포츠파크 조성 구상 일러스트"><use href="#art-park"/></svg>
+        </div>
+        <div class="feature-body">
+          <h3>민관협력으로 만드는 장기 프로젝트</h3>
+          <p>민간기업, 금융기관, 공공기관이 함께 참여하는 민관협력(PPP) 모델을 통해 장기적이고 지속 가능한 개발을 목표로 합니다.</p>
+          <p>완공과 동시에 시설 소유권은 인천광역시로 귀속(기부채납)되며, 제안자는 관련 법령에 따라 투자비 회수 기간 동안 무상 위탁 운영권을 보유합니다.</p>
+        </div>
+      </div>
+      <dl class="info-list">
+        <div><dt>사업명</dt><dd>영종 드림스포츠파크</dd></div>
+        <div><dt>위치</dt><dd>인천광역시 영종구 미단시티 공원 및 유휴부지</dd></div>
+        <div><dt>면적</dt><dd>약 165,000㎡</dd></div>
+        <div><dt>사업 방식</dt><dd>민간 제안형 민관협동사업(BTO 방식의 기부채납 및 무상사용·수익권)</dd></div>
+        <div><dt>개발방식</dt><dd>민관협력(PPP)</dd></div>
+      </dl>
+      <h3>추진주체</h3>
+      <div class="grid cols-4">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-run"/></svg></div>
+          <h3>사단법인 한국문화체육연합회</h3>
+          <p>댄스스포츠와 사회체육활동의 활성화를 목적으로 하는 사단법인입니다.</p>
+          <p><a href="https://deephoony.github.io/kcsf/" target="_blank" rel="noopener">연합회 홈페이지 <svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></a></p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-edu"/></svg></div>
+          <h3>사단법인 한국문화관광연구소</h3>
+          <p>문화·관광 개발과 경영을 연구하는 사단법인입니다.</p>
+          <p><a href="https://deephoony.github.io/kctri/" target="_blank" rel="noopener">연구소 홈페이지 <svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></a></p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></div>
+          <h3>한국문화관광주식회사</h3>
+          <p>건설·부동산 개발과 금융투자 분야의 주식회사입니다.</p>
+        </div>
+        <div class="card tint">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-coop"/></svg></div>
+          <h3>한국문화협동조합</h3>
+          <p>조성 이후 체육·문화시설의 운영과 공공시설 위탁운영을 목표로 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="park-why">
+    <div class="wrap">
+      <p class="sec-kicker">사업 추진배경</p>
+      <h2 class="sec-title">왜 영종에, 왜 드림스포츠파크인가</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></div>
+          <h3>인천국제공항과의 접근성</h3>
+          <p>공항과 인접한 입지로 국내외 방문객이 찾아오기 좋습니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></div>
+          <h3>국내외 관광객 유치 가능성</h3>
+          <p>스포츠·문화·관광을 한곳에서 즐기는 복합단지로 방문 수요를 만듭니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+          <h3>연중 문화·스포츠 행사 운영</h3>
+          <p>계절에 관계없이 대회·공연·축제를 이어갈 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div>
+          <h3>공공성과 민간사업의 결합</h3>
+          <p>공공의 부지와 민간의 투자·운영 역량이 함께합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div>
+          <h3>단계별 개발을 통한 사업 안정성</h3>
+          <p>단계적으로 조성해 사업의 안정성을 높입니다.</p>
+        </div>
+      </div>
+      <blockquote class="quote">
+        <p>저소득층·소외계층·다문화가정·위기청소년을 대상으로 교육하고 일자리를 만들어 안정된 가정을 이루도록 돕고, 아이들이 뛰어놀고 어르신들이 가볍게 운동하며 온 가족이 산책하며 쉬는 힐링 공간을 만들고자 합니다.</p>
+        <cite>드림스포츠파크가 그리는 모습</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="section" id="park-facilities">
+    <div class="wrap">
+      <p class="sec-kicker">주요 시설</p>
+      <h2 class="sec-title">스포츠·문화·교육·관광이 한곳에</h2>
+      <p class="sec-sub">실제 시설 구성과 규모는 사업계획 수립 과정에서 확정됩니다.</p>
+      <div class="grid cols-4">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-golf"/></svg></div>
+          <h3>스포츠</h3>
+          <p>국제 파크골프장, 피클볼센터, 배드민턴센터, 테니스센터, 3×3 농구, 풋살장, 족구장, e스포츠 등 생활체육센터</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-mask"/></svg></div>
+          <h3>문화</h3>
+          <p>공연장, 영화제작소, 영상콘텐츠센터, K-컬처 공연시설</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></div>
+          <h3>교육</h3>
+          <p>청소년수련원, 국제청소년교류센터, 스포츠아카데미, AI·미디어 체험시설, 어린이 체험관</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+          <h3>관광</h3>
+          <p>자연공원, 사계절 꽃축제 정원, 캠핑·글램핑장, 가족 숙박시설, 푸드·상업시설</p>
+        </div>
+      </div>
+      <p>이 밖에 고용 창출 시설(AI 스마트팜, 농수산 시설)과 사회복지시설(요양원, 문화·예술원, 학교, 병원)도 함께 구상하고 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="section alt" id="park-sports">
+    <div class="wrap">
+      <p class="sec-kicker">체육시설</p>
+      <h2 class="sec-title">10여 종의 생활체육시설</h2>
+      <p class="sec-sub">국제 파크골프장을 중심으로 누구나 즐기는 생활체육센터를 구상합니다.</p>
+      <div class="chip-row">
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-golf"/></svg>국제 파크골프장</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>피클볼센터</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>배드민턴센터</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-tennis"/></svg>테니스센터</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>3×3 농구</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-run"/></svg>풋살장</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>족구장</span>
+        <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>e스포츠</span>
+      </div>
+      <p>한국문화협동조합은 조성 이후 이 체육시설들을 효율적으로 운영하고, 생활체육 종목 지도자 교육과 연계한 강습·대회 프로그램을 운영하는 것을 목표로 합니다.</p>
+    </div>
+  </div>
+
+  <div class="section" id="park-culture">
+    <div class="wrap">
+      <p class="sec-kicker">문화·교육시설</p>
+      <h2 class="sec-title">보고, 만들고, 배우는 공간</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-mask"/></svg></div>
+          <h3>문화시설</h3>
+          <p>공연장, 영화제작소, 영상콘텐츠센터, K-컬처 공연시설에서 공연과 콘텐츠 제작이 함께 이루어집니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-edu"/></svg></div>
+          <h3>교육시설</h3>
+          <p>스포츠아카데미와 AI·미디어 체험시설에서 운동과 새로운 기술을 함께 배웁니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 드림스포츠파크 (2/2) ==================== -->
+  <div class="section alt" id="park-youth">
+    <div class="wrap">
+      <p class="sec-kicker">청소년 시설</p>
+      <h2 class="sec-title">청소년이 머물고 성장하는 곳</h2>
+      <div class="feature">
+        <div class="feature-ill"><div class="ph"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span>조감도·사진 준비 중</span></div></div>
+        <div class="feature-body">
+          <h3>수련·교류·체험을 한곳에서</h3>
+          <p>청소년수련원과 국제청소년교류센터, 어린이 체험관을 구상하고 있습니다. 위기청소년을 포함한 청소년이 교육과 체험을 통해 성장할 수 있는 공간을 목표로 합니다.</p>
+          <div class="chip-row">
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-youth"/></svg>청소년수련원</span>
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>국제청소년교류센터</span>
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg>어린이 체험관</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="park-economy">
+    <div class="wrap">
+      <p class="sec-kicker">지역경제 활성화</p>
+      <h2 class="sec-title">드림스포츠파크가 지역에 가져올 변화</h2>
+      <p class="sec-sub">투자유치안에 제시된 기대효과입니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>지역경제 활성화</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>고용 창출</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>관광객 증가</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>국제 스포츠·문화도시 브랜드 강화</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>지속 가능한 민관협력 모델 구축</li>
+      </ul>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></div>
+          <h3>머무는 관광</h3>
+          <p>사계절 꽃축제 정원, 캠핑·글램핑장, 가족 숙박시설, 푸드·상업시설로 방문객이 오래 머무는 관광지를 만듭니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></div>
+          <h3>일자리를 만드는 시설</h3>
+          <p>AI 스마트팜과 농수산 시설 등 고용을 만드는 시설도 함께 구상합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="park-gov">
+    <div class="wrap">
+      <p class="sec-kicker">지자체 협력방안</p>
+      <h2 class="sec-title">민간이 제안하고 투자하고, 소유권은 지자체에</h2>
+      <p class="sec-sub">민간 제안형 민관협동사업(BTO 방식)의 흐름입니다.</p>
+      <ol class="steps row">
+        <li><h3>민간 제안</h3><p>민간이 공원·유휴부지를 활용한 사업을 제안합니다.</p></li>
+        <li><h3>민간 투자로 조성</h3><p>민간기업·금융기관·공공기관이 함께 참여해 시설을 조성합니다.</p></li>
+        <li><h3>기부채납</h3><p>완공과 동시에 시설 소유권은 지자체로 귀속됩니다.</p></li>
+        <li><h3>무상 위탁 운영</h3><p>제안자는 관련 법령에 따라 투자비 회수 기간 동안 운영권을 보유합니다.</p></li>
+      </ol>
+      <h3>재원조달 계획</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>비율</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>전략적 공동투자</td><td>30%</td><td>기업 사회공헌(CSR) 기부금과 지역 상생 기금을 확보하고 전략적 투자자를 유치해 초기 기반시설 완성</td></tr>
+            <tr><td>공공지원</td><td>40%</td><td>중앙부처·인천시 지역 개발 SOC·복지 공모사업 및 국고 보조금 확보</td></tr>
+            <tr><td>자생적 수익</td><td>30%</td><td>시설 운영 수익, 회원제 운영, 스포츠 캠프, 관광 패키지 상품, 프로젝트 파이낸싱(PF) 활용</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>파크골프·테니스·피클볼 등 전문업체와의 MOU, 시공사·PM사·금융기관·대기업이 참여하는 컨소시엄 구성도 계획에 포함되어 있습니다.</p>
+      <h3>투자 참여 방식 <span class="badge soon">예시</span></h3>
+      <div class="chip-row">
+        <span class="chip">공동개발</span>
+        <span class="chip">프로젝트 금융(PF)</span>
+        <span class="chip">전략적 투자(SI)</span>
+        <span class="chip">재무적 투자(FI)</span>
+        <span class="chip">ESG 및 사회공헌 연계</span>
+        <span class="chip">후원 및 명명권(Naming Rights)</span>
+      </div>
+      <p>전국 지자체와의 민관협력을 추진하고자 하며, 조합원 가입 시 참여 희망 지역(서울 서초구·강남구·송파구, 광주 서구·남구·북구·광산구, 인천 영종구)을 선택할 수 있습니다. 다른 도시는 추후 발표합니다.</p>
+    </div>
+  </div>
+
+  <div class="section" id="park-plan">
+    <div class="wrap">
+      <p class="sec-kicker">향후 운영계획</p>
+      <h2 class="sec-title">추진 일정과 조성 이후의 운영</h2>
+      <h3>추진 일정 <span class="badge soon">예시</span></h3>
+      <ol class="steps">
+        <li><h3>기본 구상 및 협의</h3><p>사업의 기본 구상을 세우고 관계 기관과 협의합니다.</p></li>
+        <li><h3>투자 협약 및 사업계획 확정</h3><p>투자기관과 협약하고 사업계획을 확정합니다.</p></li>
+        <li><h3>인허가 및 실시 설계</h3><p>필요한 인허가를 받고 실시 설계를 진행합니다.</p></li>
+        <li><h3>착공 및 시설 조성</h3><p>공사를 시작해 시설을 조성합니다.</p></li>
+        <li><h3>시범 운영 및 개장</h3><p>시범 운영을 거쳐 개장합니다.</p></li>
+      </ol>
+      <h3>수익 기반 <span class="badge soon">예시</span></h3>
+      <div class="chip-row">
+        <span class="chip">체육시설 운영</span>
+        <span class="chip">국제대회 개최</span>
+        <span class="chip">문화공연 및 축제</span>
+        <span class="chip">숙박시설 운영</span>
+        <span class="chip">식음료 및 상업시설</span>
+        <span class="chip">교육·연수 프로그램</span>
+        <span class="chip">기업행사 및 컨벤션</span>
+      </div>
+      <p class="card-note">※ 실제 수익 구조와 사업성은 시장조사, 타당성 조사 및 사업계획 수립 과정에서 구체적으로 검토합니다.</p>
+      <blockquote class="quote">
+        <p>영종 드림스포츠파크는 공공성과 사업성을 함께 고려하는 장기 프로젝트입니다. 사업의 구체화 과정에서 투자기관과 함께 사업성 검토, 재원 조달, 운영계획을 공동으로 수립하고자 합니다.</p>
+        <cite>투자 협력 요청</cite>
+      </blockquote>
+      <p>한국문화협동조합은 조성 이후 체육·문화시설을 효율적으로 운영하고, 지자체와 공공기관의 시설 위탁운영으로 사업을 넓혀 가는 것을 목표로 합니다.</p>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <h2>드림스포츠파크에 함께할 파트너를 찾습니다</h2>
+      <p>투자·협력·운영에 관한 제안과 문의를 기다립니다.</p>
+      <div class="btns"><a class="btn primary lg" href="#/partner/inquiry">사업제안 문의</a><a class="btn ghost lg" href="#/member/guide">조합원 가입안내</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 위탁운영사업 ==================== -->
+<section class="page" id="page-consign" data-title="위탁운영사업" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 위탁운영사업</p>
+      <h1>위탁운영사업</h1>
+      <p class="lead">지자체와 공공기관의 체육·문화시설을 위탁받아, 시설의 목적에 맞게 운영합니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="위탁운영사업 하위 메뉴">
+    <div class="wrap">
+      <a href="#/consign/sports">체육시설 위탁운영</a>
+      <a href="#/consign/culture">문화시설 위탁운영</a>
+      <a href="#/consign/youth">청소년시설 운영</a>
+      <a href="#/consign/park">공원·생활체육시설 운영</a>
+      <a href="#/consign/program">프로그램 기획·운영</a>
+      <a href="#/consign/facility">시설관리 및 운영지원</a>
+      <a href="#/consign/gov">지자체 공공시설 협력</a>
+    </div>
+  </nav>
+
+  <div class="section" id="consign-sports">
+    <div class="wrap">
+      <p class="sec-kicker">체육시설 위탁운영</p>
+      <h2 class="sec-title">체육시설을 안전하고 알차게</h2>
+      <p class="sec-sub">파크골프장, 테니스장 같은 지역 체육시설을 위탁받아 운영합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>시설 이용 접수·예약 관리</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>종목별 강습·대회 운영</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>이용자 안전 관리</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>운영 현황 정리와 보고</li>
+      </ul>
+      <p class="card-note">정관 근거: 제61조 제1항 제2호 지역 체육시설의 위탁 운영 사업</p>
+    </div>
+  </div>
+
+  <div class="section alt" id="consign-culture">
+    <div class="wrap">
+      <p class="sec-kicker">문화시설 위탁운영</p>
+      <h2 class="sec-title">주민이 즐겨 찾는 문화 공간으로</h2>
+      <p class="sec-sub">공연장, 문화센터 같은 지역 문화시설을 위탁받아 운영합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>공연·전시 기획과 대관 운영</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>문화강좌·체험 프로그램</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>관람객 안내와 안전 관리</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>지역 문화예술 단체와의 협력</li>
+      </ul>
+      <p class="card-note">정관 근거: 제61조 제1항 제1호 지역 문화시설의 위탁 운영 사업</p>
+    </div>
+  </div>
+
+  <div class="section" id="consign-youth">
+    <div class="wrap">
+      <p class="sec-kicker">청소년시설 운영</p>
+      <h2 class="sec-title">청소년이 안전하게 배우고 활동하는 곳</h2>
+      <p class="sec-sub">청소년이 믿고 머물 수 있도록 시설과 프로그램을 운영합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>청소년 수련·체험 프로그램</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>스포츠·미디어 교육 프로그램</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>청소년 교류 활동</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>안전 관리 체계 운영</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section alt" id="consign-park">
+    <div class="wrap">
+      <p class="sec-kicker">공원·생활체육시설 운영</p>
+      <h2 class="sec-title">누구나 편하게 쓰는 공원과 생활체육시설</h2>
+      <p class="sec-sub">공원 안의 생활체육시설을 주민 누구나 이용하기 좋게 운영합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>공원 내 생활체육시설 관리</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>주민 참여 생활체육 프로그램</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>계절 행사·축제 운영</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>쾌적한 이용 환경 유지</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="consign-program">
+    <div class="wrap">
+      <p class="sec-kicker">프로그램 기획·운영</p>
+      <h2 class="sec-title">시설의 목적에 맞는 프로그램</h2>
+      <p class="sec-sub">시설을 짓는 것만큼 중요한 것은 그 안에서 무엇을 하느냐입니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>생활체육 강습·레슨</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>문화·예술 프로그램</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>청소년·가족 프로그램</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>대회·행사 기획</li>
+      </ul>
+      <p>생활체육 종목 지도자 교육과 자격증 발급 사업(정관 제61조 제1항 제3호)을 통해 프로그램을 이끌 지도자를 함께 양성합니다.</p>
+    </div>
+  </div>
+
+  <div class="section alt" id="consign-facility">
+    <div class="wrap">
+      <p class="sec-kicker">시설관리 및 운영지원</p>
+      <h2 class="sec-title">오래도록 제 기능을 하는 시설</h2>
+      <p class="sec-sub">시설이 안전하고 쾌적하게 유지되도록 관리합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>시설 점검과 유지관리</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>운영 인력 배치와 교육</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>이용 현황 관리</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>운영 개선 제안</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="consign-gov">
+    <div class="wrap">
+      <p class="sec-kicker">지자체 공공시설 협력</p>
+      <h2 class="sec-title">공공시설의 활용도를 함께 높입니다</h2>
+      <p class="sec-sub">지자체·공공기관과 협력해 공공시설을 주민에게 더 쓸모 있는 공간으로 만듭니다.</p>
+      <p>조합의 사업은 관계 법령에서 정하는 목적·요건·절차·방법 등에 따라 적법하고 타당하게 시행합니다. 또한 조합원이 이용하는 데 지장이 없는 범위에서 조합원이 아닌 주민도 사업을 이용할 수 있습니다(정관 제62조).</p>
+      <div class="btns"><a class="btn primary" href="#/contact/gov">지자체 협력 문의</a><a class="btn" href="#/partner/consign">공공시설 위탁사업 보기</a></div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <h2>시설 위탁운영, 한국문화협동조합과 상의하세요</h2>
+      <p>대상 시설과 운영 여건을 알려주시면 알맞은 운영 방안을 함께 검토합니다.</p>
+      <div class="btns"><a class="btn primary lg" href="#/contact/consign">위탁운영 문의</a><a class="btn ghost lg" href="#/record">사업실적 보기</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 사업실적 ==================== -->
+<section class="page" id="page-record" data-title="사업실적" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 사업실적</p>
+      <h1>사업실적</h1>
+      <p class="lead">한국문화협동조합이 지역과 함께한 사업의 기록을 이곳에 모읍니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="사업실적 하위 메뉴">
+    <div class="wrap">
+      <a href="#/record/gov">지자체 협력사업</a>
+      <a href="#/record/sports">체육사업</a>
+      <a href="#/record/culture">문화사업</a>
+      <a href="#/record/edu">교육사업</a>
+      <a href="#/record/event">행사·대회</a>
+      <a href="#/record/facility">시설운영 실적</a>
+      <a href="#/record/mou">MOU 및 협약</a>
+    </div>
+  </nav>
+  <!-- TODO: 실제 실적이 확정되면 각 분야의 안내 문구를 실적 목록으로 교체 -->
+
+  <div class="section" id="record-gov">
+    <div class="wrap">
+      <p class="sec-kicker">사업실적</p>
+      <h2 class="sec-title">지자체 협력사업</h2>
+      <p class="sec-sub">실적은 아래와 같은 형식으로 게재합니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>사업명</th><th>기간</th><th>협력 기관</th><th>주요 내용</th></tr></thead>
+          <tbody><tr><td>게재 예정</td><td>—</td><td>—</td><td>사업이 확정되는 대로 게재합니다.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="record-sports">
+    <div class="wrap">
+      <p class="sec-kicker">사업실적</p>
+      <h2 class="sec-title">체육사업</h2>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span><strong>실적을 정리하고 있습니다.</strong> 체육시설 운영과 생활체육 사업의 실적을 확정되는 대로 게재합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="section" id="record-culture">
+    <div class="wrap">
+      <p class="sec-kicker">사업실적</p>
+      <h2 class="sec-title">문화사업</h2>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span><strong>실적을 정리하고 있습니다.</strong> 문화시설 운영과 지역문화 사업의 실적을 확정되는 대로 게재합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="section alt" id="record-edu">
+    <div class="wrap">
+      <p class="sec-kicker">사업실적</p>
+      <h2 class="sec-title">교육사업</h2>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span><strong>실적을 정리하고 있습니다.</strong> 지도자 교육과 청소년·조합원 교육의 실적을 확정되는 대로 게재합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="section" id="record-event">
+    <div class="wrap">
+      <p class="sec-kicker">사업실적</p>
+      <h2 class="sec-title">행사·대회</h2>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>실적을 정리하고 있습니다.</strong> 개최하거나 참여한 행사와 대회를 확정되는 대로 게재합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="section alt" id="record-facility">
+    <div class="wrap">
+      <p class="sec-kicker">사업실적</p>
+      <h2 class="sec-title">시설운영 실적</h2>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span><strong>실적을 정리하고 있습니다.</strong> 운영하거나 위탁받은 시설을 확정되는 대로 게재합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="section" id="record-mou">
+    <div class="wrap">
+      <p class="sec-kicker">사업실적</p>
+      <h2 class="sec-title">MOU 및 협약</h2>
+      <p class="sec-sub">파크골프·테니스·피클볼 등 전문업체와의 MOU가 드림스포츠파크 추진 계획에 포함되어 있습니다.</p>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg><span><strong>체결 현황을 정리하고 있습니다.</strong> 체결된 업무협약은 확정되는 대로 게재합니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 지자체·기관 협력 ==================== -->
+<section class="page" id="page-partner" data-title="지자체·기관 협력" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 지자체·기관 협력</p>
+      <h1>지자체·기관 협력</h1>
+      <p class="lead">지자체와 공공기관이 한국문화협동조합과 함께할 수 있는 협력 방식을 안내합니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="지자체·기관 협력 하위 메뉴">
+    <div class="wrap">
+      <a href="#/partner/proposal">지자체 제안사업</a>
+      <a href="#/partner/ppp">민관협력사업</a>
+      <a href="#/partner/consign">공공시설 위탁사업</a>
+      <a href="#/partner/mou">업무협약</a>
+      <a href="#/partner/contest">공모사업</a>
+      <a href="#/partner/inquiry">사업제안 문의</a>
+    </div>
+  </nav>
+
+  <div class="section" id="partner-proposal">
+    <div class="wrap">
+      <p class="sec-kicker">지자체 제안사업</p>
+      <h2 class="sec-title">공원과 유휴부지를 문화·체육공간으로</h2>
+      <p class="sec-sub">지역의 공원·유휴부지를 활용한 복합 문화·체육공간 조성을 지자체에 제안합니다.</p>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></div>
+          <h3>부지 활용 제안</h3>
+          <p>공원과 유휴부지를 체육·문화·교육·관광이 어우러진 공간으로 구상합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></div>
+          <h3>시설 구성 제안</h3>
+          <p>지역 수요에 맞는 체육시설, 문화시설, 청소년시설 구성을 제안합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg></div>
+          <h3>운영 방안 제안</h3>
+          <p>조성 이후 시설 운영과 프로그램 운영 방안까지 함께 제안합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="partner-ppp">
+    <div class="wrap">
+      <p class="sec-kicker">민관협력사업</p>
+      <h2 class="sec-title">민간 제안형 민관협동사업(BTO)</h2>
+      <p>민간이 투자해 시설을 조성하고, 완공과 동시에 시설 소유권을 지자체에 귀속(기부채납)합니다. 제안자는 관련 법령에 따라 투자비 회수 기간 동안 무상 위탁 운영권을 보유합니다. 민간기업, 금융기관, 공공기관이 함께 참여하는 민관협력(PPP) 모델입니다.</p>
+      <dl class="fact-strip">
+        <div class="fact"><dt>대표 사업</dt><dd>영종 드림스포츠파크</dd></div>
+        <div class="fact"><dt>위치</dt><dd>인천 영종구 미단시티</dd></div>
+        <div class="fact"><dt>면적</dt><dd>약 165,000㎡</dd></div>
+        <div class="fact"><dt>상태</dt><dd>조성 추진 중</dd></div>
+      </dl>
+      <div class="btns"><a class="btn primary" href="#/park/gov">지자체 협력방안 자세히 보기</a></div>
+    </div>
+  </div>
+
+  <div class="section" id="partner-consign">
+    <div class="wrap">
+      <p class="sec-kicker">공공시설 위탁사업</p>
+      <h2 class="sec-title">지자체·공공기관 시설의 위탁운영</h2>
+      <p class="sec-sub">정관 제61조에 따라 지역 문화시설과 체육시설의 위탁 운영 사업을 합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>체육시설 위탁운영</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>문화시설 위탁운영</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>청소년시설 운영</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>공원·생활체육시설 운영</li>
+      </ul>
+      <div class="btns"><a class="btn primary" href="#/consign">위탁운영사업 보기</a></div>
+    </div>
+  </div>
+
+  <div class="section alt" id="partner-mou">
+    <div class="wrap">
+      <p class="sec-kicker">업무협약</p>
+      <h2 class="sec-title">협약으로 함께 만드는 사업</h2>
+      <p class="sec-sub">지자체·공공기관·기업·단체와 업무협약(MOU)을 맺고 협력 사업을 추진합니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>지자체·공공기관과의 협력 협약</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>파크골프·테니스·피클볼 등 전문업체 MOU</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>시공사·PM사·금융기관·대기업 컨소시엄</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>조합 간 협력(정관 제61조 제1항 제6호)</li>
+      </ul>
+      <div class="btns"><a class="btn" href="#/record/mou">MOU 및 협약 현황</a></div>
+    </div>
+  </div>
+
+  <div class="section" id="partner-contest">
+    <div class="wrap">
+      <p class="sec-kicker">공모사업</p>
+      <h2 class="sec-title">공모사업으로 공공지원을 확보합니다</h2>
+      <p>드림스포츠파크 재원조달 계획에는 중앙부처·인천시의 지역 개발 SOC·복지 공모사업과 국고 보조금 확보(40%)가 포함되어 있습니다.</p>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><span><strong>참여 공모사업을 정리하고 있습니다.</strong> 확정되는 대로 게재합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="section alt" id="partner-inquiry">
+    <div class="wrap">
+      <p class="sec-kicker">사업제안 문의</p>
+      <h2 class="sec-title">제안부터 협약까지</h2>
+      <p class="sec-sub">아래는 일반적인 진행 순서입니다.</p>
+      <ol class="steps row">
+        <li><h3>제안·문의 접수</h3><p>대상 지역과 부지·시설, 협력 의사를 알려주세요.</p></li>
+        <li><h3>검토</h3><p>부지·시설 여건과 사업 방식을 검토합니다.</p></li>
+        <li><h3>협의</h3><p>사업 범위, 역할, 일정을 구체적으로 협의합니다.</p></li>
+        <li><h3>협약·추진</h3><p>협약을 맺고 사업을 추진합니다.</p></li>
+      </ol>
+      <div class="contact-box">
+        <div class="contact-row"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><strong>전화</strong><span><a href="tel:025483303">02-548-3303</a> &middot; <a href="tel:01063798859">010-6379-8859</a></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 자료실 ==================== -->
+<section class="page" id="page-archive" data-title="자료실" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 자료실</p>
+      <h1>자료실</h1>
+      <p class="lead">사업계획서와 제안서, 홍보·보도자료, 관련 법령을 모았습니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="자료실 하위 메뉴">
+    <div class="wrap">
+      <a href="#/archive/plan">사업계획서</a>
+      <a href="#/archive/proposal">제안서</a>
+      <a href="#/archive/promo">홍보자료</a>
+      <a href="#/archive/press">보도자료</a>
+      <a href="#/archive/photo">사진자료</a>
+      <a href="#/archive/law">관련 법령·자료</a>
+    </div>
+  </nav>
+
+  <div class="section">
+    <div class="wrap">
+      <p class="sec-kicker">자료실</p>
+      <h2 class="sec-title">자료 목록</h2>
+      <p class="sec-sub">자료는 준비되는 대로 내려받을 수 있도록 올립니다. 먼저 필요하신 자료는 문의해 주세요.</p>
+      <!-- TODO: 자료 파일이 준비되면 각 카드에 다운로드 링크 추가 -->
+      <div class="grid cols-3">
+        <div class="card" id="archive-plan">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></div>
+          <h3>사업계획서</h3>
+          <p>이사회가 수립하고 총회의 의결을 받은 연도별 사업계획과 수지예산(정관 제63조)입니다.</p>
+          <span class="badge soon">준비 중</span>
+        </div>
+        <div class="card" id="archive-proposal">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></div>
+          <h3>제안서</h3>
+          <p>영종 드림스포츠파크 투자유치안 등 사업 제안 자료입니다.</p>
+          <span class="badge soon">준비 중</span>
+        </div>
+        <div class="card" id="archive-promo">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></div>
+          <h3>홍보자료</h3>
+          <p>협동조합 소개 자료와 로고 등 홍보용 자료입니다.</p>
+          <span class="badge soon">준비 중</span>
+        </div>
+        <div class="card" id="archive-press">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></div>
+          <h3>보도자료</h3>
+          <p>언론에 배포한 보도자료를 모읍니다.</p>
+          <span class="badge soon">준비 중</span>
+        </div>
+        <div class="card" id="archive-photo">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg></div>
+          <h3>사진자료</h3>
+          <p>사업 현장과 행사 사진을 모읍니다.</p>
+          <span class="badge soon">준비 중</span>
+        </div>
+        <div class="card" id="archive-law">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <h3>관련 법령·자료</h3>
+          <p>「협동조합 기본법」, 한국문화협동조합 정관, 「통계법」에 따른 한국표준산업분류 등 운영 근거 자료입니다.</p>
+          <p><a href="#/about/rules">정관 사업 조문 보기</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 조합원 ==================== -->
+<section class="page" id="page-member" data-title="조합원" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 조합원</p>
+      <h1>조합원</h1>
+      <p class="lead">조합원은 한국문화협동조합의 주인입니다. 함께 출자하고, 함께 결정하고, 함께 이용합니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="조합원 하위 메뉴">
+    <div class="wrap">
+      <a href="#/member/guide">조합원 가입안내</a>
+      <a href="#/member/apply">가입신청</a>
+      <a href="#/member/benefit">조합원 혜택</a>
+      <a href="#/member/activity">조합원 활동</a>
+      <a href="#/member/notice">공지사항</a>
+    </div>
+  </nav>
+
+  <div class="section" id="member-guide">
+    <div class="wrap">
+      <p class="sec-kicker">조합원 가입안내</p>
+      <h2 class="sec-title">가입 유형 <span class="badge soon">예정</span></h2>
+      <p class="sec-sub">한국문화협동조합은 서초구청과 설립을 협의하고 있습니다. 조합원 가입과 출자금 납입은 설립 후 정식으로 안내하며, 아래는 예정된 가입 유형입니다.</p>
+      <!-- TODO: 가입 유형·출자금·회비 최종 확인 (법인회원 10만원은 서류에 '월회비' 표기 없음) -->
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>유형</th><th>출자금</th><th>월회비</th></tr></thead>
+          <tbody>
+            <tr><td>회원</td><td>—</td><td>2만원</td></tr>
+            <tr><td>일반회원</td><td>10만원 이상</td><td>2만원</td></tr>
+            <tr><td>특별회원</td><td>500만원</td><td>10만원</td></tr>
+            <tr><td>법인회원</td><td>500만원</td><td>10만원</td></tr>
+            <tr><td>임원</td><td>1,000만원</td><td>협의</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>회원 탈퇴 시 출자금은 반환합니다.</p>
+    </div>
+  </div>
+
+  <div class="section alt" id="member-apply">
+    <div class="wrap">
+      <p class="sec-kicker">가입신청</p>
+      <h2 class="sec-title">가입신청 방법</h2>
+      <ol class="steps">
+        <li><h3>가입 희망 신청</h3><p>구글폼 신청서에 인적 사항과 희망 가입 유형, 참여 희망 지역을 적어 주세요.</p></li>
+        <li><h3>설립 후 안내</h3><p>설립 절차를 마치면 담당자가 조합원 가입과 출자금 납부 방법을 안내합니다.</p></li>
+        <li><h3>가입 완료</h3><p>안내에 따라 가입이 확정되면 조합원이 됩니다.</p></li>
+      </ol>
+      <div class="btns">
+        <a class="btn primary lg" href="https://forms.gle/JEmQUsejWzjPVy5bA" target="_blank" rel="noopener">구글폼으로 가입 희망 신청하기</a>
+        <!-- TODO: 이 구글폼이 협동조합 조합원 가입용인지 확인 -->
+      </div>
+      <p>참여 희망 지역은 서울(서초구·강남구·송파구), 광주(서구·남구·북구·광산구), 인천(영종구·영종국제도시) 중에서 선택할 수 있으며, 다른 도시는 추후 발표합니다.</p>
+      <p class="card-note">신청 시 회원 관리·사업 안내 및 후원자 관리 목적의 개인정보 수집·이용에 대한 동의를 받습니다.</p>
+    </div>
+  </div>
+
+  <div class="section" id="member-benefit">
+    <div class="wrap">
+      <p class="sec-kicker">조합원 혜택</p>
+      <h2 class="sec-title">조합원이 누리는 것</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-coop"/></svg></div>
+          <h3>조합원 혜택</h3>
+          <ul class="check-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>총회 의결권</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>이용고 배당</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>시설 이용료 대폭 할인</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>식음료(F&amp;B) 상시 할인</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>전용 예약 우선권</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>소모임·대회 참가권</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>레슨 프로그램 우선 배정</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>커뮤니티 라운지 이용</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <h3>임원 혜택</h3>
+          <ul class="check-list">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>시설 운영 대행 및 협상권</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>이용고 배당</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>운영 참여권</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>전체 시설 우선 이용권·할인권</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>5년~평생 시설 면제 이용권</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>명예의 전당 및 네이밍 권리</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>임원 전용 예약 슬롯</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>멤버십 라운지(비즈니스 미팅)</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>식음료 바우처</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>건립 기념비</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>대회 운영위원장 명예 회원</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="member-activity">
+    <div class="wrap">
+      <p class="sec-kicker">조합원 활동</p>
+      <h2 class="sec-title">함께 결정하고, 함께 이용합니다</h2>
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></div>
+          <h3>총회 참여</h3>
+          <p>총회에서 사업계획과 수지예산 등 조합의 중요한 일을 함께 의결합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-edu"/></svg></div>
+          <h3>교육과 정보</h3>
+          <p>조합원을 위한 상담, 교육·훈련과 정보를 제공합니다(정관 제61조 제1항 제5호).</p>
+        </div>
+        <div class="card">
+          <div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></div>
+          <h3>소모임과 대회</h3>
+          <p>종목별 소모임과 대회에 참여하며 이웃과 어울립니다.</p>
+        </div>
+      </div>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span><strong>조합원 활동 소식을 준비하고 있습니다.</strong> 활동이 시작되면 이곳에서 전합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="section" id="member-notice">
+    <div class="wrap">
+      <p class="sec-kicker">공지사항</p>
+      <h2 class="sec-title">조합원 공지사항</h2>
+      <div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>등록된 공지사항이 없습니다.</strong> 조합원 안내가 생기면 이곳에 게시합니다.</span></div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <h2>조합원 가입 희망 신청을 받고 있습니다</h2>
+      <p>가입 유형이나 출자금에 관해 궁금한 점은 먼저 문의하셔도 좋습니다.</p>
+      <div class="btns"><a class="btn primary lg" href="#/member/apply">가입신청</a><a class="btn ghost lg" href="#/contact/member">조합원 가입 문의</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 문의 ==================== -->
+<section class="page" id="page-contact" data-title="문의" hidden>
+  <header class="page-hero">
+    <div class="wrap">
+      <p class="crumb">홈 · 문의</p>
+      <h1>문의</h1>
+      <p class="lead">사업제휴, 시설 위탁운영, 지자체 협력, 조합원 가입에 관한 문의를 기다립니다.</p>
+    </div>
+  </header>
+  <nav class="subnav" aria-label="문의 하위 메뉴">
+    <div class="wrap">
+      <a href="#/contact/biz">사업제휴</a>
+      <a href="#/contact/consign">시설 위탁운영 문의</a>
+      <a href="#/contact/gov">지자체 협력 문의</a>
+      <a href="#/contact/member">조합원 가입 문의</a>
+    </div>
+  </nav>
+
+  <div class="section" id="contact-biz">
+    <div class="wrap">
+      <p class="sec-kicker">연락처</p>
+      <h2 class="sec-title">사업제휴</h2>
+      <p class="sec-sub">기업·단체의 공동 사업, 전문업체 제휴, 컨소시엄 참여 제안을 기다립니다.</p>
+      <div class="contact-box">
+        <div class="contact-row"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><div><strong>전화</strong><span><a href="tel:025483303">02-548-3303</a> &middot; <a href="tel:01063798859">010-6379-8859</a></span></div></div>
+        <div class="contact-row"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><div><strong>주소</strong><span>서울특별시 서초구(설립 후 확정) <!-- TODO: 확정 주소 --></span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section alt" id="contact-consign">
+    <div class="wrap">
+      <p class="sec-kicker">문의 유형</p>
+      <h2 class="sec-title">시설 위탁운영 문의</h2>
+      <p class="sec-sub">문의하실 때 아래 내용을 함께 알려주시면 검토가 빨라집니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>시설 종류와 위치</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>시설 규모와 현재 운영 상황</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>희망하는 위탁 기간과 범위</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>담당 부서와 연락처</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="contact-gov">
+    <div class="wrap">
+      <p class="sec-kicker">문의 유형</p>
+      <h2 class="sec-title">지자체 협력 문의</h2>
+      <p class="sec-sub">민관협력사업, 공공시설 위탁, 공모사업 협력에 관한 지자체·공공기관의 문의를 기다립니다.</p>
+      <ul class="check-list two">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>대상 지역과 부지·시설</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>검토 중인 사업 방식</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>희망 일정</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>담당 부서와 연락처</li>
+      </ul>
+      <div class="btns"><a class="btn" href="#/partner/inquiry">협력 진행 순서 보기</a></div>
+    </div>
+  </div>
+
+  <div class="section alt" id="contact-member">
+    <div class="wrap">
+      <p class="sec-kicker">문의 유형</p>
+      <h2 class="sec-title">조합원 가입 문의</h2>
+      <p class="sec-sub">가입 유형, 출자금과 회비, 조합원 혜택에 관해 안내해 드립니다.</p>
+      <div class="btns"><a class="btn primary" href="#/member/guide">가입안내 먼저 보기</a><a class="btn" href="#/member/apply">가입신청</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== 푸터 ==================== -->
+<div class="foot-hills" aria-hidden="true">
+  <svg viewBox="0 0 1200 110" preserveAspectRatio="none"><use href="#art-hills"/></svg>
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-org">
+        <strong>한국문화협동조합</strong>
+        <p>문화와 체육으로 지역의 가치를 높이고, 사람과 지역을 연결하는 전문 시설운영 협동조합</p>
+        <p>
+          서초구청과 설립을 협의하고 있으며, 설립 후 사무실은 서울특별시 서초구에 둘 예정입니다.<br>
+          전화: <a href="tel:025483303">02-548-3303</a> · <a href="tel:01063798859">010-6379-8859</a>
+        </p>
+      </div>
+      <div class="foot-col">
+        <h3>바로가기</h3>
+        <ul>
+          <li><a href="#/park">드림스포츠파크</a></li>
+          <li><a href="#/consign">위탁운영사업</a></li>
+          <li><a href="#/member/apply">조합원 가입</a></li>
+          <li><a href="#/contact">문의하기</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>관련 사이트·안내</h3>
+        <ul>
+          <li><a href="https://deephoony.github.io/kcsf/" target="_blank" rel="noopener">한국문화체육연합회</a></li>
+          <li><a href="https://deephoony.github.io/kctri/" target="_blank" rel="noopener">한국문화관광연구소</a></li>
+          <li><a href="#/about/rules">정관</a></li>
+          <li>개인정보처리방침 <span class="badge soon">준비 중</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yy">2026</span> 한국문화협동조합. All rights reserved.</span>
+      <span>문화와 체육으로 지역의 미래를 만듭니다</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var body = document.body;
+  var navToggle = document.getElementById('navToggle');
+  var gnb = document.getElementById('gnb');
+  var main = document.getElementById('main');
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.gnb-link[data-route]'));
+  var SITE = '한국문화협동조합';
+  var firstRender = true;
+
+  function closeNav() {
+    var wasOpen = body.classList.contains('nav-open');
+    body.classList.remove('nav-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', '메뉴 열기');
+    return wasOpen;
+  }
+  function closeDrops(except) {
+    Array.prototype.forEach.call(gnb.querySelectorAll('li.open'), function (li) {
+      if (li !== except) {
+        li.classList.remove('open');
+        var b = li.querySelector('.drop-toggle');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  navToggle.addEventListener('click', function () {
+    var open = body.classList.toggle('nav-open');
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (closeNav()) navToggle.focus();
+      closeDrops();
+    }
+  });
+  var mqDesktop = window.matchMedia('(min-width:1200px)');
+  function onDesktopChange(e) { if (e.matches) { closeNav(); closeDrops(); } }
+  if (mqDesktop.addEventListener) mqDesktop.addEventListener('change', onDesktopChange);
+  else if (mqDesktop.addListener) mqDesktop.addListener(onDesktopChange);
+
+  Array.prototype.forEach.call(gnb.querySelectorAll('li.has-drop'), function (li, i) {
+    var drop = li.querySelector('.drop');
+    var btn = li.querySelector('.drop-toggle');
+    if (drop && btn) {
+      if (!drop.id) drop.id = 'gnb-drop-' + i;
+      btn.setAttribute('aria-controls', drop.id);
+      btn.addEventListener('click', function () {
+        var willOpen = !li.classList.contains('open');
+        closeDrops(li);
+        li.classList.toggle('open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+      });
+    }
+  });
+  gnb.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (a && a.getAttribute('href') === location.hash) render();
+  });
+  document.querySelector('.logo').addEventListener('click', function () {
+    if (location.hash === '#/home') render();
+  });
+
+  var skip = document.querySelector('.skip');
+  if (skip) skip.addEventListener('click', function (e) {
+    e.preventDefault();
+    main.focus();
+  });
+
+  function parseHash() {
+    var h = (location.hash || '#/home').replace(/^#\/?/, '');
+    var parts = h.split('/');
+    return { route: parts[0] || 'home', sub: parts[1] || '' };
+  }
+
+  function render() {
+    var r = parseHash();
+    var target = document.getElementById('page-' + r.route);
+    if (!target) {
+      target = document.getElementById('page-home');
+      r = { route: 'home', sub: '' };
+      if (history.replaceState) history.replaceState(null, '', '#/home');
+    }
+    pages.forEach(function (p) { p.hidden = (p !== target); });
+    navLinks.forEach(function (a) {
+      if (a.getAttribute('data-route') === r.route) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    var title = target.getAttribute('data-title') || '';
+    document.title = (r.route === 'home') ? SITE : title + ' | ' + SITE;
+    closeNav();
+    closeDrops();
+
+    var wasFirst = firstRender;
+    firstRender = false;
+    requestAnimationFrame(function () {
+      var focusEl = target;
+      var el = r.sub ? document.getElementById(r.route + '-' + r.sub) : null;
+      if (el) { el.scrollIntoView(); focusEl = el; }
+      else window.scrollTo(0, 0);
+      if (!wasFirst) {
+        focusEl.setAttribute('tabindex', '-1');
+        try { focusEl.focus({ preventScroll: true }); } catch (err) { focusEl.focus(); }
+      }
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash && location.hash.length > 1 && location.hash.charAt(1) !== '/') return;
+    render();
+  });
+  render();
+
+  var yy = document.getElementById('yy');
+  if (yy) yy.textContent = String(new Date().getFullYear());
+})();
+</script>
+<!--PV-BODY-END-->
+</body>
+</html>
